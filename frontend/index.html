@@ -3,12 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a1016" />
-    <meta name="description" content="ResilMap — Mumbai infrastructure resilience dashboard" />
-    <title>ResilMap | Mumbai Resilience Dashboard</title>
+    <meta name="theme-color" content="#f4f4fb" />
+    <meta name="description" content="ResilMap — geospatial infrastructure resilience intelligence for Mumbai" />
+    <title>ResilMap | Resilience Intelligence</title>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML = `
+          <main style="font:16px system-ui,sans-serif;max-width:620px;margin:12vh auto;padding:32px;color:#17243e;background:#fff;border:1px solid #e4eaf3;border-radius:16px;box-shadow:0 12px 40px #17243e12">
+            <h1 style="margin:0 0 10px;font-size:26px">Start ResilMap with Vite</h1>
+            <p style="line-height:1.6;color:#60708a">This file is the React app entry point and cannot run directly from a <code>file://</code> URL.</p>
+            <p style="line-height:1.6;color:#60708a">Open a terminal in the <code>frontend</code> folder, run <code>npm run dev</code>, then open the local URL Vite prints (usually <code>http://localhost:5173</code>).</p>
+          </main>`;
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -22,12 +22,23 @@ const assetGlyph = {
 };
 
 const riskLevelClass = {
-  Low: 'low',
-  Moderate: 'moderate',
-  High: 'high',
-  Critical: 'critical',
+  low: 'low',
+  moderate: 'moderate',
+  high: 'high',
+  critical: 'critical',
 };
+const riskLevelLabel = { low: 'Low', moderate: 'Moderate', high: 'High', critical: 'Critical' };
 const riskPriority = { low: 1, moderate: 2, high: 3, critical: 4, unknown: 0 };
+
+function normalizeRiskLevel(value) {
+  const normalized = String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/^risk(?:\s*level)?[\s:_-]*/, '')
+    .replace(/[\s:_-]*(?:risk|level)$/, '')
+    .replace(/[^a-z]/g, '');
+  return riskLevelClass[normalized] ?? 'unknown';
+}
 
 function finiteCoordinate(value, minimum, maximum) {
   if (value === null || value === undefined || value === '') return null;
@@ -38,15 +49,16 @@ function finiteCoordinate(value, minimum, maximum) {
     : null;
 }
 
-function makeAssetIcon(assetType, riskLevel, selected) {
+function makeAssetIcon(assetType, riskLevel, selected, cascadeAffected) {
   const type = assetTypeClass[assetType] ?? 'other';
-  const level = riskLevelClass[riskLevel] ?? 'unknown';
+  const level = normalizeRiskLevel(riskLevel);
   const selectedClass = selected ? ' is-selected' : '';
+  const impactClass = cascadeAffected ? ' is-cascade-affected' : '';
   const glyph = assetGlyph[assetType] ?? '•';
 
   return L.divIcon({
     className: 'resilmap-leaflet-icon',
-    html: `<span class="resilmap-asset-marker type-${type} level-${level}${selectedClass}"><span>${glyph}</span></span>`,
+    html: `<span class="resilmap-asset-marker type-${type} level-${level}${selectedClass}${impactClass}"><span>${glyph}</span></span>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
     popupAnchor: [0, -13],
@@ -172,6 +184,9 @@ function InvalidateMapSizeOnResize() {
 
 function makeRiskClusterIcon(cluster) {
   const childMarkers = cluster.getAllChildMarkers();
+  const includesCascadeAffected = childMarkers.some((marker) => (
+    marker.options.icon?.options?.html?.includes('is-cascade-affected')
+  ));
   const mostSevere = childMarkers.reduce((highest, marker) => {
     const iconHtml = marker.options.icon?.options?.html ?? '';
     const level = iconHtml.match(/level-(critical|high|moderate|low|unknown)/)?.[1] ?? 'unknown';
@@ -180,26 +195,37 @@ function makeRiskClusterIcon(cluster) {
 
   return L.divIcon({
     className: 'resilmap-cluster-icon',
-    html: `<span class="resilmap-cluster-bubble level-${mostSevere}">${cluster.getChildCount()}</span>`,
+    html: `<span class="resilmap-cluster-bubble level-${mostSevere}${includesCascadeAffected ? ' has-cascade-affected' : ''}">${cluster.getChildCount()}</span>`,
     iconSize: [42, 42],
     iconAnchor: [21, 21],
   });
 }
 
-export function MapPanel({ assets, riskByAssetId, selectedId, onSelect, hazard, assetStatus, riskStatus }) {
+export function MapPanel({ assets, riskByAssetId, selectedId, onSelect, hazard, assetStatus, riskStatus, cascadeResult = null }) {
   const [tilesFailed, setTilesFailed] = useState(false);
   const [tileRetry, setTileRetry] = useState(0);
+  const [typeFilter, setTypeFilter] = useState('All types');
+  const [riskFilter, setRiskFilter] = useState('All risk levels');
   const markerClusterRef = useRef(null);
   const markerRefs = useRef(new Map());
   const [navigationId, setNavigationId] = useState(null);
+  const cascadeImpacts = useMemo(() => {
+    const byAssetId = new Map();
+    for (const impact of cascadeResult?.affected_hospitals ?? []) {
+      if (impact.Asset_ID != null) byAssetId.set(String(impact.Asset_ID), impact);
+    }
+    return byAssetId;
+  }, [cascadeResult]);
 
   const locatedAssets = useMemo(() => assets.flatMap((asset) => {
+    if (typeFilter !== 'All types' && asset.Asset_Type !== typeFilter) return [];
+    if (riskFilter !== 'All risk levels' && normalizeRiskLevel(riskByAssetId.get(asset.Asset_ID)?.Risk_Level) !== normalizeRiskLevel(riskFilter)) return [];
     const latitude = finiteCoordinate(asset.Latitude, -90, 90);
     const longitude = finiteCoordinate(asset.Longitude, -180, 180);
     if (latitude === null || longitude === null) return [];
 
     return [{ asset, latitude, longitude }];
-  }), [assets]);
+  }), [assets, riskByAssetId, typeFilter, riskFilter]);
 
   const coordinates = useMemo(
     () => locatedAssets.map(({ latitude, longitude }) => [latitude, longitude]),
@@ -213,7 +239,7 @@ export function MapPanel({ assets, riskByAssetId, selectedId, onSelect, hazard, 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => markerClusterRef.current?.refreshClusters());
     return () => window.cancelAnimationFrame(frame);
-  }, [riskByAssetId, selectedId]);
+  }, [riskByAssetId, selectedId, cascadeImpacts]);
 
   return <section className="panel map-panel">
     <div className="panel-heading map-heading">
@@ -221,11 +247,15 @@ export function MapPanel({ assets, riskByAssetId, selectedId, onSelect, hazard, 
         <div className="panel-title"><span className="title-icon">⌖</span><h2>Infrastructure map</h2></div>
         <p>{new Intl.NumberFormat('en-IN').format(locatedAssets.length)} of {new Intl.NumberFormat('en-IN').format(assets.length)} assets with valid coordinates · {hazard} risk</p>
       </div>
-      <span className="map-demo-badge"><i /> GEOGRAPHIC CONTEXT</span>
+      <span className={`map-demo-badge${cascadeResult ? ' map-impact-badge' : ''}`}><i />{cascadeResult ? `${cascadeImpacts.size} impacted hospitals on map` : 'GEOGRAPHIC CONTEXT'}</span>
     </div>
 
     <div className="map-canvas leaflet-map-frame">
       <AssetSearch assets={assets} onSelect={(id) => { onSelect(id); setNavigationId(id); }} />
+      <div className="map-filters" aria-label="Map filters">
+        <label><span>Asset type</span><select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}><option>All types</option>{[...new Set(assets.map((asset) => asset.Asset_Type).filter(Boolean))].map((type) => <option key={type}>{type}</option>)}</select></label>
+        <label><span>Risk level</span><select value={riskFilter} onChange={(event) => setRiskFilter(event.target.value)}><option>All risk levels</option>{['Critical', 'High', 'Moderate', 'Low'].map((level) => <option key={level}>{level}</option>)}</select></label>
+      </div>
       {coordinates.length > 0 && <MapContainer
         className="resilmap-leaflet-map"
         center={coordinates[0]}
@@ -254,24 +284,27 @@ export function MapPanel({ assets, riskByAssetId, selectedId, onSelect, hazard, 
         >
           {locatedAssets.map(({ asset, latitude, longitude }) => {
             const risk = riskByAssetId.get(asset.Asset_ID);
-            const riskLevel = risk?.Risk_Level;
+            const riskClass = normalizeRiskLevel(risk?.Risk_Level);
+            const riskLabel = riskLevelLabel[riskClass];
+            const cascadeImpact = cascadeImpacts.get(String(asset.Asset_ID));
             return <Marker
               key={asset.Asset_ID}
               ref={(marker) => { if (marker) markerRefs.current.set(asset.Asset_ID, marker); else markerRefs.current.delete(asset.Asset_ID); }}
               position={[latitude, longitude]}
               title={asset.Asset_Name}
-              icon={makeAssetIcon(asset.Asset_Type, riskLevel, selectedId === asset.Asset_ID)}
+              icon={makeAssetIcon(asset.Asset_Type, riskClass, selectedId === asset.Asset_ID, Boolean(cascadeImpact))}
               eventHandlers={{ click: () => onSelect(asset.Asset_ID) }}
             >
               <Tooltip direction="top" offset={[0, -12]}>
-                {risk?.Risk_Score != null ? `${risk.Risk_Level} · ${risk.Risk_Score}` : 'Risk result unavailable'}
+                {riskLabel && risk?.Risk_Score != null ? `${riskLabel} · ${risk.Risk_Score}` : 'Risk result unavailable'}
               </Tooltip>
               <Popup>
                 <div className="asset-popup">
                   <b>{asset.Asset_Name}</b>
                   <span>{asset.Asset_Type} · {asset.Asset_ID}</span>
-                  <span>{riskLevel ? `${riskLevel} combined risk · ${risk.Risk_Score}` : 'Risk result unavailable'}</span>
+                  <span>{riskLabel ? `${riskLabel} combined risk · ${risk?.Risk_Score ?? '—'}` : 'Risk result unavailable'}</span>
                   {risk?.Hazard_Risks?.[hazard] != null && <span>{hazard} component · {risk.Hazard_Risks[hazard]}</span>}
+                  {cascadeImpact && <><b className="cascade-popup-heading">Affected in current simulation</b>{cascadeImpact.Cascade_Impact != null && <span>Cascade impact · {cascadeImpact.Cascade_Impact}</span>}{cascadeImpact.Distance_km != null && <span>Distance · {cascadeImpact.Distance_km} km</span>}</>}
                 </div>
               </Popup>
             </Marker>;
@@ -299,6 +332,7 @@ export function MapPanel({ assets, riskByAssetId, selectedId, onSelect, hazard, 
       <span><i className="legend-dot risk-moderate" />Moderate</span>
       <span><i className="legend-dot risk-low" />Low</span>
       <span><i className="legend-dot risk-unknown" />Unavailable</span>
+      {cascadeResult && <><span className="legend-spacer"/><span><i className="legend-dot cascade-impact-legend" />Simulation affected</span></>}
     </div>
     <p className="map-context-note">Marker and cluster colors use the latest backend risk levels. Map tiles and coordinates provide geographic context only; they do not predict hazards or disasters. Cluster colors show the highest risk level in each cluster.</p>
   </section>;

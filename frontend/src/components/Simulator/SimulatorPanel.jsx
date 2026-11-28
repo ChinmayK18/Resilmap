@@ -49,7 +49,7 @@ function validateScenarioResponse(response) {
   return response;
 }
 
-export function SimulatorPanel({ hazard, onClose }) {
+export function SimulatorPanel({ hazard, onClose, onResultChange }) {
   const [hazardType, setHazardType] = useState(hazards.includes(hazard) ? hazard : 'Heat');
   const [eventDate, setEventDate] = useState(defaultEventDateByHazard[hazards.includes(hazard) ? hazard : 'Heat']);
   const [substations, setSubstations] = useState([]);
@@ -109,6 +109,7 @@ export function SimulatorPanel({ hazard, onClose }) {
     setRunStatus('loading');
     setRunError('');
     setResult(null);
+    onResultChange?.(null);
 
     try {
       const response = await postCascadeRun({
@@ -119,7 +120,9 @@ export function SimulatorPanel({ hazard, onClose }) {
         signal: controller.signal,
       });
       if (requestId !== runRequestId.current) return;
-      setResult(validateScenarioResponse(response));
+      const scenarioResult = validateScenarioResponse(response);
+      setResult(scenarioResult);
+      onResultChange?.(scenarioResult);
       setRunStatus('success');
     } catch (error) {
       if (error.name === 'AbortError' || requestId !== runRequestId.current) return;
@@ -138,6 +141,7 @@ export function SimulatorPanel({ hazard, onClose }) {
     setHazardType(nextHazard);
     setEventDate(defaultEventDateByHazard[nextHazard]);
     setResult(null);
+    onResultChange?.(null);
     setRunStatus('idle');
     setRunError('');
   }
@@ -145,6 +149,7 @@ export function SimulatorPanel({ hazard, onClose }) {
   function changeEventDate(event) {
     setEventDate(event.target.value);
     setResult(null);
+    onResultChange?.(null);
     setRunStatus('idle');
     setRunError('');
   }
@@ -152,6 +157,7 @@ export function SimulatorPanel({ hazard, onClose }) {
   function changeSubstation(event) {
     setSelectedSubstation(event.target.value);
     setResult(null);
+    onResultChange?.(null);
     setRunStatus('idle');
     setRunError('');
   }

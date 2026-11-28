@@ -26,9 +26,16 @@ def score_hazards(raw: RawHazardInput):
 
 @router.get("/scenarios")
 def get_scenarios():
-    """Demo presets for the frontend. Tune values for your demo."""
+    """Demonstration hazard inputs for the frontend, not calibrated forecasts."""
     return {
         "normal": {"heat": 10, "flood": 5, "geomagnetic": 5},
+        "extreme_heatwave": {"heat": 95, "flood": 5, "geomagnetic": 5},
+        "urban_flooding": {"heat": 10, "flood": 95, "geomagnetic": 5},
         "severe_solar_storm": {"heat": 10, "flood": 5, "geomagnetic": 95},
+        "heavy_monsoon": {"heat": 25, "flood": 75, "geomagnetic": 10},
+        "heatwave_flood": {"heat": 90, "flood": 85, "geomagnetic": 5},
+        "solar_storm_flood": {"heat": 10, "flood": 80, "geomagnetic": 90},
+        "severe_heat_solar_storm": {"heat": 90, "flood": 5, "geomagnetic": 90},
+        "moderate_compound_event": {"heat": 45, "flood": 45, "geomagnetic": 45},
         "compound_disaster": {"heat": 80, "flood": 60, "geomagnetic": 90},
     }

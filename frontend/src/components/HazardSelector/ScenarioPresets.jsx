@@ -1,6 +1,13 @@
 const scenarioLabels = {
   normal: 'Normal Conditions',
+  extreme_heatwave: 'Extreme Heatwave',
+  urban_flooding: 'Urban Flooding',
   severe_solar_storm: 'Severe Solar Storm',
+  heavy_monsoon: 'Heavy Monsoon',
+  heatwave_flood: 'Heatwave + Flood',
+  solar_storm_flood: 'Solar Storm + Flood',
+  severe_heat_solar_storm: 'Severe Heat + Solar Storm',
+  moderate_compound_event: 'Moderate Compound Event',
   compound_disaster: 'Compound Disaster',
 };
 
@@ -29,8 +36,8 @@ export function validateScenarioResponse(response) {
 export function ScenarioPresets({ scenarios, status, error, selectedKey, onSelect, onRetry }) {
   return <section className="scenario-presets" aria-label="Hazard scenario presets">
     <div className="scenario-heading">
-      <div><b>Scenario presets</b><span>Backend-provided slider inputs</span></div>
-      <p>Presets are scenarios, not live environmental measurements.</p>
+      <div><b>Scenario presets</b><span>Demonstration hazard inputs</span></div>
+      <p>Demonstration inputs only · not calibrated forecasts</p>
     </div>
     {status === 'loading' && <div className="scenario-state" role="status">Loading scenarios from the backend…</div>}
     {status === 'error' && <div className="scenario-state scenario-error" role="alert"><span>{error}</span><button type="button" onClick={onRetry}>Retry scenarios</button></div>}
