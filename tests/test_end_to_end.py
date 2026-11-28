@@ -10,6 +10,7 @@ The hazard fixture used here is a temporary SAMPLE written by the test, so the r
 whatever snapshot is in data/fixtures/. A separate test checks that the repo fixture itself loads.
 """
 import json
+import ipaddress
 import socket
 import sys
 import tempfile
@@ -46,13 +47,25 @@ class NetworkBlocked(OSError):
 
 
 class _Block:
-    """Context manager: every socket connect / DNS lookup raises NetworkBlocked and is counted."""
+    """Block outbound sockets/DNS while permitting Windows' internal loopback socketpair."""
 
     def __init__(self):
         self.attempts = []
 
     def _deny(self, what):
         def f(*a, **k):
+            # Python's Windows Proactor event loop builds socketpair with a local TCP
+            # connection. Starlette TestClient uses that loopback pair for its in-process
+            # ASGI portal; it is not an outbound API request.
+            if what in ("connect", "connect_ex") and len(a) > 1:
+                address = a[1]
+                if isinstance(address, tuple) and address:
+                    try:
+                        if ipaddress.ip_address(address[0]).is_loopback:
+                            original = self._saved[0 if what == "connect" else 1]
+                            return original(*a, **k)
+                    except ValueError:
+                        pass
             self.attempts.append(what)
             raise NetworkBlocked(f"network blocked by test ({what})")
         return f

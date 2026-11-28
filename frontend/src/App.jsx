@@ -11,7 +11,8 @@ import { AppShell } from './components/AppShell.jsx';
 import { WelcomePage } from './components/WelcomePage.jsx';
 import { AuthLoadingPage, ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage } from './components/AuthPages.jsx';
 import { useAuth } from './auth/AuthContext.jsx';
-import { getAssets, getHazardScenarios, getMlAnomalies, getMlEvents, getMlRisk, postRisk } from './services/api.js';
+import { getAssets, getAssetProfile, getDependencies, getHazardScenarios, getMlAnomalies, getMlEvents, getMlRisk, postRisk } from './services/api.js';
+import { CrisisPlanner } from './components/CrisisPlanner/CrisisPlanner.jsx';
 import { initialHazardSeverities } from './utils/hazards.js';
 import './styles.css';
 
@@ -63,6 +64,11 @@ export default function App() {
   const [eventRiskState, setEventRiskState] = useState(initialMlState);
   const [showSimulator, setShowSimulator] = useState(() => window.location.hash === '#simulation');
   const [cascadeResult, setCascadeResult] = useState(null);
+  const [dependencyGraph, setDependencyGraph] = useState(null);
+  const [dependencyStatus, setDependencyStatus] = useState('idle');
+  const [dependencyError, setDependencyError] = useState('');
+  const [assetProfile, setAssetProfile] = useState(null);
+  const [assetProfileStatus, setAssetProfileStatus] = useState('idle');
   const [page, setPage] = useState(() => readRoute().route || 'welcome');
   const latestRiskRequest = useRef(0);
 
@@ -84,7 +90,7 @@ export default function App() {
     if (authStatus !== 'ready') return;
     const route = readRoute().route;
     const authRoutes = ['login', 'register', 'forgot-password', 'reset-password'];
-    const protectedRoutes = ['dashboard', 'map', 'simulation', 'ml', 'weather', 'reports', 'about'];
+    const protectedRoutes = ['dashboard', 'map', 'simulation', 'ml', 'crisis', 'weather', 'reports', 'about'];
     if (user && (!route || route === 'welcome' || authRoutes.includes(route))) {
       window.location.hash = 'dashboard';
       setPage('dashboard');
@@ -93,6 +99,27 @@ export default function App() {
       setPage('login');
     }
   }, [authStatus, user]);
+
+  useEffect(() => {
+    if (!user) return undefined;
+    const controller = new AbortController();
+    setDependencyStatus('loading');
+    getDependencies({ includeScenario: true, signal: controller.signal })
+      .then((graph) => { setDependencyGraph(graph); setDependencyStatus('success'); setDependencyError(''); })
+      .catch((error) => { if (error.name !== 'AbortError') { setDependencyGraph(null); setDependencyStatus('error'); setDependencyError(error.message || 'Unable to load dependency data.'); } });
+    return () => controller.abort();
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || !selectedId) { setAssetProfile(null); setAssetProfileStatus('idle'); return undefined; }
+    const controller = new AbortController();
+    let current = true;
+    setAssetProfile(null); setAssetProfileStatus('loading');
+    getAssetProfile(selectedId, { signal: controller.signal })
+      .then((profile) => { if (current) { setAssetProfile(profile); setAssetProfileStatus('success'); } })
+      .catch((error) => { if (current && error.name !== 'AbortError') { setAssetProfile(null); setAssetProfileStatus('error'); } });
+    return () => { current = false; controller.abort(); };
+  }, [selectedId, user]);
 
   useEffect(() => {
     if (!user) return undefined;
@@ -345,13 +372,14 @@ export default function App() {
           <button type="button" role="tab" aria-selected={!showSimulator} className={!showSimulator ? 'is-active' : ''} onClick={() => setShowSimulator(false)}>Asset details</button>
           <button type="button" role="tab" aria-selected={showSimulator} className={showSimulator ? 'is-active' : ''} onClick={() => setShowSimulator(true)}>What-if simulation</button>
         </div>
-        <section className="workspace-grid map-workspace"><MapPanel assets={assets} riskByAssetId={riskByAssetId} selectedId={selectedId} onSelect={setSelectedId} hazard={hazard} assetStatus={assetStatus} riskStatus={riskStatus} cascadeResult={cascadeResult}/><div className="side-column">{showSimulator ? <SimulatorPanel hazard={hazard} onClose={() => setShowSimulator(false)} onResultChange={setCascadeResult}/> : <RiskPanel asset={selectedAsset} risk={selectedRisk} hazard={hazard} severity={committedSeverities[hazard.toLowerCase()]} riskStatus={riskStatus} mlRecord={selectedAnomaly} mlStatus={anomalyState.status} mlError={anomalyState.error} onSimulate={() => setShowSimulator(true)}/>}</div></section>
+        <section className="workspace-grid map-workspace"><MapPanel assets={assets} riskByAssetId={riskByAssetId} selectedId={selectedId} onSelect={setSelectedId} hazard={hazard} assetStatus={assetStatus} riskStatus={riskStatus} cascadeResult={cascadeResult} dependencyGraph={dependencyGraph} dependencyStatus={dependencyStatus} dependencyError={dependencyError}/><div className="side-column">{showSimulator ? <SimulatorPanel hazard={hazard} onClose={() => setShowSimulator(false)} onResultChange={setCascadeResult}/> : <RiskPanel asset={selectedAsset} risk={selectedRisk} hazard={hazard} severity={committedSeverities[hazard.toLowerCase()]} riskStatus={riskStatus} mlRecord={selectedAnomaly} mlStatus={anomalyState.status} mlError={anomalyState.error} profile={assetProfile} profileStatus={assetProfileStatus} onSimulate={() => setShowSimulator(true)}/>}</div></section>
       </>}
+      {page === 'crisis' && <CrisisPlanner assets={assets} scenarios={scenarios} scenarioStatus={scenarioStatus} scenarioError={scenarioError} selectedScenarioKey={selectedScenarioKey} onSelectScenario={selectScenario} onScenarioRetry={() => setScenarioRetry((retry) => retry + 1)} hazard={hazard} onHazardChange={selectHazard} severities={draftSeverities} onSeverityChange={updateDraftSeverities} onCommitSeverities={commitSeverities}/>}
       {page === 'ml' && <><div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line"/>MODEL OUTPUTS</div><h1>ML Insights</h1><p className="page-subtitle">Precomputed anomaly, risk ranking and historical event records</p></div></div><MlInsights anomalyState={anomalyState} aiRiskState={aiRiskState} eventState={eventRiskState} hazard={hazard} onRefresh={() => setMlRefresh((n) => n + 1)}/></>}
       {page === 'weather' && <><div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line"/>ENVIRONMENTAL CONDITIONS</div><h1>Weather intelligence</h1><p className="page-subtitle">Live weather availability and hazard scores from the connected service</p></div></div><LiveWeatherPanel/><section className="weather-scope-grid"><article className="panel about-card"><h2>Historical weather</h2><p>No historical weather endpoint is currently exposed to this frontend, so there are no historical observations to display.</p></article><article className="panel about-card"><h2>Space weather</h2><p>The current weather service does not return a live geomagnetic or space-weather feed. No severity values are shown without source data.</p></article></section></>}
       {page === 'reports' && <><div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line"/>DATA EXPORTS</div><h1>Reports</h1><p className="page-subtitle">Download reports from currently loaded backend records</p></div></div><section className="report-grid"><article className="panel report-card"><span className="report-icon">▤</span><h2>Infrastructure &amp; risk CSV</h2><p>One row per loaded asset, including risk fields when returned by the risk endpoint.</p><button className="simulate-button" onClick={exportCsv} disabled={assetStatus !== 'success'}>Download CSV <span>↓</span></button></article><article className="panel report-card"><span className="report-icon">▧</span><h2>Dashboard PDF</h2><p>Print the current dashboard view and choose “Save as PDF” in your browser.</p><button className="simulate-button" onClick={() => window.print()}>Print / Save PDF <span>↗</span></button></article></section></>}
       {page === 'about' && <><div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line"/>PROJECT PROFILE</div><h1>About ResilMap</h1><p className="page-subtitle">An urban infrastructure resilience intelligence platform</p></div></div><section className="about-grid"><article className="panel about-card"><h2>Project overview</h2><p>ResilMap brings together geospatial infrastructure records, hazard scenario analysis, precomputed machine learning outputs and historical cascade simulations for Mumbai.</p><h3>Objectives</h3><p>Support exploration of infrastructure exposure and dependencies, and make backend risk outputs easier to inspect.</p></article><article className="panel about-card"><h2>Architecture &amp; technologies</h2><p>React frontend · Leaflet maps · ResilMap API · backend risk and cascade services · precomputed ML records</p><p className="data-note">Displayed scores and records are provided by connected backend services. This interface does not generate model outputs.</p><h3>Team</h3><p>Team profiles were not available in the existing project data.</p></article></section></>}
-      {page !== 'dashboard' && !['map','ml','weather','reports','about'].includes(page) && <><h1>Page not found</h1><a href="#dashboard">Return to dashboard</a></>}
+      {page !== 'dashboard' && !['map','crisis','ml','weather','reports','about'].includes(page) && <><h1>Page not found</h1><a href="#dashboard">Return to dashboard</a></>}
       <footer className="page-footer"><span>RESILMAP <b>·</b> MUMBAI URBAN RESILIENCE</span><span>Live values shown when returned by connected services</span></footer>
     </div></AppShell>;
 }

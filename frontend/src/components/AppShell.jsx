@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, CircleUserRound, CloudSun, FileText, Globe2, House, Info, LogOut, MapPinned, Sparkles } from 'lucide-react';
+import { Activity, ChevronDown, CircleUserRound, CloudSun, FileText, Globe2, House, Info, LogOut, MapPinned, Sparkles } from 'lucide-react';
 
 const links = [
   ['dashboard', 'Dashboard', House], ['map', 'Map & Simulation', MapPinned],
-  ['ml', 'ML Insights', Sparkles], ['weather', 'Weather', CloudSun], ['reports', 'Reports', FileText], ['about', 'About Project', Info],
+  ['ml', 'ML Insights', Sparkles], ['crisis', 'Crisis Planner', Activity], ['weather', 'Weather', CloudSun], ['reports', 'Reports', FileText], ['about', 'About Project', Info],
 ];
 
 export function AppShell({ page, children, apiOnline, userEmail, onLogout }) {

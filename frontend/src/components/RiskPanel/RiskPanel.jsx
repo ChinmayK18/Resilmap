@@ -3,7 +3,7 @@ function Meter({ label, value, max = 1 }) {
   return <div className="factor-row"><div className="factor-label"><span>{label}</span><b>{value}</b></div><div className="factor-track"><i style={{ width: `${width}%` }} /></div></div>;
 }
 
-export function RiskPanel({ asset, risk, hazard, severity, riskStatus, mlRecord, mlStatus, mlError, onSimulate }) {
+export function RiskPanel({ asset, risk, hazard, severity, riskStatus, mlRecord, mlStatus, mlError, profile, profileStatus, onSimulate }) {
   if (!asset) {
     return <section className="panel risk-panel"><div className="panel-heading"><div><div className="panel-title"><span className="title-icon">◉</span><h2>Selected asset</h2></div><p>Asset risk profile</p></div></div><div className="risk-state">Choose a located asset marker to inspect its backend record.</div></section>;
   }
@@ -15,6 +15,14 @@ export function RiskPanel({ asset, risk, hazard, severity, riskStatus, mlRecord,
   return <section className="panel risk-panel">
     <div className="panel-heading"><div><div className="panel-title"><span className="title-icon">◉</span><h2>Selected asset</h2></div><p>Live backend asset and risk record</p></div>{level && <span className={`risk-badge badge-${category}`}><i />{level}</span>}</div>
     <div className="selected-asset"><span className={`asset-glyph glyph-${asset.Asset_Type.toLowerCase().replace(' ', '-')}`}>{asset.Asset_Type === 'Substation' ? 'ϟ' : asset.Asset_Type === 'Hospital' ? '+' : '▥'}</span><div className="selected-asset-name"><small>{asset.Asset_Type.toUpperCase()} <span>·</span> {asset.Asset_ID}</small><b>{asset.Asset_Name}</b></div></div>
+
+    <details className="asset-profile-details"><summary>Asset profile &amp; dependencies</summary>
+      {profileStatus === 'loading' && <p className="risk-state" role="status">Loading backend asset profile…</p>}
+      {profileStatus === 'error' && <p className="risk-state">Backend profile and dependency details are unavailable.</p>}
+      {profile?.asset && <><dl className="asset-profile-facts">{[['Sector', profile.asset.sector], ['Data quality', profile.asset.data_quality], ['Source', profile.asset.source], ['Source date', profile.asset.source_date], ['Criticality', profile.asset.criticality], ['Criticality basis', profile.asset.criticality_basis], ['Operational status', profile.asset.status_known == null ? 'Unknown' : profile.asset.status_known ? 'Known' : 'Unknown']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? 'Not returned'}</dd></div>)}</dl>
+        {['depends_on', 'supplies'].map((key) => <div className="asset-dependency-list" key={key}><b>{key === 'depends_on' ? 'Depends on' : 'Supplies'}</b>{(profile[key] ?? []).length ? profile[key].map((edge) => <p key={edge.edge_id}>{edge.other_asset?.name || edge.other_asset?.asset_id} · {edge.dependency_type} <i className={`edge-evidence evidence-${edge.evidence_status}`}>{edge.evidence_status}</i>{edge.notes && <small>{edge.notes}</small>}</p>) : <p>No {key === 'depends_on' ? 'incoming' : 'outgoing'} dependency links returned.</p>}</div>)}
+      </>}
+    </details>
 
     {(riskStatus === 'idle' || riskStatus === 'loading') && <div className="risk-state" role="status">Waiting for live risk response…</div>}
     {riskStatus === 'error' && <div className="risk-state risk-state-error" role="alert">Live risk data is unavailable. No mock risk values are shown.</div>}

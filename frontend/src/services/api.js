@@ -145,3 +145,46 @@ export function postRisk(hazards, { assetType = null, signal } = {}) {
     signal,
   });
 }
+
+export function postRiskExplain({ assetId, useCurrentHazards = true, hazards, signal } = {}) {
+  return requestJson('/api/risk/explain', { method: 'POST', signal, body: {
+    asset_id: assetId,
+    ...(hazards ? { hazards } : { use_current_hazards: useCurrentHazards }),
+  } });
+}
+
+export function getDependencies({ evidenceStatus, sector, includeScenario = true, signal } = {}) {
+  const query = new URLSearchParams({ include_scenario: String(includeScenario), connected_only: 'true' });
+  if (evidenceStatus) query.set('evidence_status', evidenceStatus);
+  if (sector) query.set('sector', sector);
+  return requestJson(`/api/dependencies?${query}`, { signal });
+}
+
+export function getAssetProfile(assetId, { signal } = {}) {
+  return requestJson(`/api/assets/${encodeURIComponent(assetId)}`, { signal });
+}
+
+export function getInterventionCatalog({ signal } = {}) {
+  return requestJson('/api/interventions/catalog', { signal });
+}
+
+export function postSimulationRun({ initialFailures, usciWeights, defaultThreshold = 0.5, serviceThresholds, signal } = {}) {
+  return requestJson('/api/simulations/run', { method: 'POST', signal, body: {
+    initial_failures: initialFailures, usci_weights: usciWeights, default_threshold: defaultThreshold,
+    ...(serviceThresholds ? { service_thresholds: serviceThresholds } : {}), save: true,
+  } });
+}
+
+export function postOptimize({ initialFailures, budget = 14, resourceLimits = { crews: 5 }, usciWeights, signal } = {}) {
+  return requestJson('/api/interventions/optimize', { method: 'POST', signal, body: {
+    initial_failures: initialFailures, budget, resource_limits: resourceLimits, usci_weights: usciWeights, save: true,
+  } });
+}
+
+export function postBriefing(runId, { signal } = {}) {
+  return requestJson('/api/briefings/generate', { method: 'POST', signal, body: { run_id: runId } });
+}
+
+export function getSavedRun(runId, { signal } = {}) {
+  return requestJson(`/api/simulations/${encodeURIComponent(runId)}`, { signal });
+}

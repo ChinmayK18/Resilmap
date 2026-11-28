@@ -1,0 +1,40 @@
+.crisis-planner{font-size:17px}
+.crisis-planner .page-subtitle,.crisis-planner p,.crisis-help,.crisis-state,.crisis-error{font-size:16px;line-height:1.65}
+.crisis-planner .crisis-intro h1{font-size:clamp(38px,4.2vw,56px)}
+.crisis-planner .crisis-panel-title h2{font-size:22px}
+.crisis-planner .crisis-steps button{font-size:16px}
+.crisis-planner .crisis-field,.crisis-planner .crisis-field select,.crisis-planner .crisis-field input{font-size:16px}
+.crisis-planner .scenario-heading b{font-size:17px}
+.crisis-planner .scenario-heading span,.crisis-planner .scenario-heading p,.crisis-planner .scenario-state{font-size:14px}
+.crisis-planner .scenario-button-title{font-size:15px}
+.crisis-planner .scenario-button-values{font-size:13px;line-height:1.4}
+.crisis-planner .hazard-tab{font-size:16px;padding:10px 13px}
+.crisis-planner .severity-control span,.crisis-planner .severity-control output{font-size:15px}
+.crisis-planner .crisis-score>span,.crisis-planner .crisis-score>small{font-size:15px}
+.crisis-planner .crisis-score>b{font-size:31px}
+.crisis-planner .crisis-evidence{font-size:13px}
+.crisis-planner .component-grid b{font-size:15px}
+.crisis-planner .component-grid span{font-size:14px;line-height:1.5}
+.crisis-planner .crisis-table{font-size:15px}
+.crisis-planner .crisis-table th{font-size:13px}
+.crisis-planner .crisis-table td{line-height:1.5}
+.crisis-planner .crisis-table small,.crisis-planner .catalog-grid article small,.crisis-planner .action-row small{font-size:14px;line-height:1.5}
+.crisis-planner .weight-grid label{font-size:14px}
+.crisis-planner .weight-grid input{font-size:15px}
+.crisis-planner .chart-heading{font-size:16px}
+.crisis-planner .recharts-cartesian-axis-tick-value,.crisis-planner .recharts-label{font-size:14px}
+.crisis-planner .recharts-tooltip-wrapper{font-size:14px}
+.crisis-planner .general-markdown{font-size:16px;line-height:1.8}
+.crisis-planner .catalog-grid article span,.crisis-planner .action-row span{font-size:15px;line-height:1.55}
+.crisis-planner .crisis-guide{font-size:16px;line-height:1.7}
+.crisis-planner .briefing-actions button,.crisis-planner .briefing-actions a,.crisis-planner .crisis-stage-actions button,.crisis-planner .catalog-toggle{font-size:16px}
+.crisis-planner .crisis-stage-actions button{padding:12px 17px}
+@media(max-width:700px){
+  .crisis-planner .crisis-intro h1{font-size:38px}
+  .crisis-planner .crisis-steps button{font-size:14px;padding:9px}
+  .crisis-planner .scenario-button-title{font-size:14px}
+  .crisis-planner .scenario-button-values{font-size:12px}
+  .crisis-planner .hazard-tab{font-size:14px;padding:9px 8px}
+  .crisis-planner .crisis-table{font-size:14px}
+  .crisis-planner .general-markdown{font-size:14px;padding:15px}
+}
