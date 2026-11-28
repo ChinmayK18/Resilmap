@@ -79,26 +79,3 @@ export function WelcomePage() {
     <footer className="welcome-footer"><a className="welcome-brand" href="#welcome"><span className="welcome-brand-mark"><Globe2 size={21}/></span><span><b>ResilMap</b><small>Resilience intelligence</small></span></a><p>Geospatial infrastructure resilience intelligence for Mumbai.</p><span className="welcome-team-credit">A project by the ResilMap team</span><small className="welcome-copyright">© ResilMap · Earth + Space Weather Resilience</small></footer>
   </div>;
 }
-
-export function DemoLoginPage({ onSuccess }) {
-  function handleSubmit(event) {
-    event.preventDefault();
-    const email = new FormData(event.currentTarget).get('email');
-    onSuccess(String(email ?? '').trim());
-  }
-
-  return <main className="demo-login-page">
-    <a className="welcome-brand login-brand" href="#welcome"><span className="welcome-brand-mark"><Globe2 size={24}/></span><span><b>ResilMap</b><small>Resilience intelligence</small></span></a>
-    <section className="demo-login-card">
-      <div className="demo-login-icon"><Globe2 size={24}/></div><div className="welcome-eyebrow"><span/>DEMO WORKSPACE</div>
-      <h1>Welcome back</h1><p>Sign in to explore the ResilMap infrastructure dashboard.</p>
-      <form onSubmit={handleSubmit}>
-        <label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" required/></label>
-        <label>Password<input type="password" name="password" autoComplete="current-password" placeholder="Enter any demo password" required/></label>
-        <button className="welcome-primary" type="submit">Sign In to ResilMap <ArrowRight size={17}/></button>
-      </form>
-      <p className="demo-login-note">Demo access only. Credentials are not sent to a server.</p>
-      <a className="demo-login-back" href="#welcome">← Back to welcome page</a>
-    </section>
-  </main>;
-}

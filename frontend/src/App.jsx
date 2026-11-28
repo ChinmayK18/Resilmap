@@ -8,28 +8,16 @@ import { MapPanel } from './components/Map/MapPanel.jsx';
 import { RiskPanel } from './components/RiskPanel/RiskPanel.jsx';
 import { SimulatorPanel } from './components/Simulator/SimulatorPanel.jsx';
 import { AppShell } from './components/AppShell.jsx';
-import { DemoLoginPage, WelcomePage } from './components/WelcomePage.jsx';
+import { WelcomePage } from './components/WelcomePage.jsx';
+import { AuthLoadingPage, ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage } from './components/AuthPages.jsx';
+import { useAuth } from './auth/AuthContext.jsx';
 import { getAssets, getHazardScenarios, getMlAnomalies, getMlEvents, getMlRisk, postRisk } from './services/api.js';
 import { initialHazardSeverities } from './utils/hazards.js';
 import './styles.css';
 
-const DEMO_SESSION_KEY = 'resilmap-demo-session';
-const DEMO_EMAIL_KEY = 'resilmap-demo-email';
-
-function hasDemoSession() {
-  try {
-    return window.localStorage.getItem(DEMO_SESSION_KEY) === 'active';
-  } catch {
-    return false;
-  }
-}
-
-function readDemoEmail() {
-  try {
-    return window.localStorage.getItem(DEMO_EMAIL_KEY) ?? '';
-  } catch {
-    return '';
-  }
+function readRoute() {
+  const [route = '', query = ''] = window.location.hash.slice(1).split('?');
+  return { route: route.split('/')[0], query };
 }
 
 function sameSeverities(left, right) {
@@ -50,8 +38,7 @@ function initialMlState() {
 }
 
 export default function App() {
-  const [demoAuthenticated, setDemoAuthenticated] = useState(hasDemoSession);
-  const [demoEmail, setDemoEmail] = useState(readDemoEmail);
+  const { user, status: authStatus, logout } = useAuth();
   const [hazard, setHazard] = useState('Flood');
   const [draftSeverities, setDraftSeverities] = useState(initialHazardSeverities);
   const [committedSeverities, setCommittedSeverities] = useState(initialHazardSeverities);
@@ -76,33 +63,39 @@ export default function App() {
   const [eventRiskState, setEventRiskState] = useState(initialMlState);
   const [showSimulator, setShowSimulator] = useState(() => window.location.hash === '#simulation');
   const [cascadeResult, setCascadeResult] = useState(null);
-  const [page, setPage] = useState(() => {
-    const route = window.location.hash.replace('#', '') || 'dashboard';
-    if (!hasDemoSession()) return route === 'login' ? 'login' : 'welcome';
-    if (route === 'login' || route === 'welcome') return 'dashboard';
-    return route === 'simulation' ? 'map' : route;
-  });
+  const [page, setPage] = useState(() => readRoute().route || 'welcome');
   const latestRiskRequest = useRef(0);
 
   useEffect(() => {
     const updatePage = () => {
-      const route = window.location.hash.replace('#', '') || 'dashboard';
-      if (!demoAuthenticated) {
-        setPage(route === 'login' ? 'login' : 'welcome');
-      } else if (route === 'simulation') {
+      const { route } = readRoute();
+      if (route === 'simulation') {
         setShowSimulator(true);
         setPage('map');
-      } else if (!route || route === 'login' || route === 'welcome') {
-        setPage('dashboard');
       } else {
-        setPage(route);
+        setPage(route || 'welcome');
       }
     };
     window.addEventListener('hashchange', updatePage);
     return () => window.removeEventListener('hashchange', updatePage);
-  }, [demoAuthenticated]);
+  }, []);
 
   useEffect(() => {
+    if (authStatus !== 'ready') return;
+    const route = readRoute().route;
+    const authRoutes = ['login', 'register', 'forgot-password', 'reset-password'];
+    const protectedRoutes = ['dashboard', 'map', 'simulation', 'ml', 'weather', 'reports', 'about'];
+    if (user && (!route || route === 'welcome' || authRoutes.includes(route))) {
+      window.location.hash = 'dashboard';
+      setPage('dashboard');
+    } else if (!user && protectedRoutes.includes(route)) {
+      window.location.hash = 'login';
+      setPage('login');
+    }
+  }, [authStatus, user]);
+
+  useEffect(() => {
+    if (!user) return undefined;
     const controller = new AbortController();
     setScenarioStatus('loading');
     setScenarioError('');
@@ -121,9 +114,10 @@ export default function App() {
       });
 
     return () => controller.abort();
-  }, [scenarioRetry]);
+  }, [scenarioRetry, user]);
 
   useEffect(() => {
+    if (!user) return undefined;
     const controller = new AbortController();
     let current = true;
     setAnomalyState({ status: 'loading', records: [], count: null, error: '' });
@@ -142,9 +136,10 @@ export default function App() {
       current = false;
       controller.abort();
     };
-  }, [mlRefresh]);
+  }, [mlRefresh, user]);
 
   useEffect(() => {
+    if (!user) return undefined;
     const controller = new AbortController();
     let current = true;
     setAiRiskState({ status: 'loading', records: [], count: null, error: '' });
@@ -163,9 +158,10 @@ export default function App() {
       current = false;
       controller.abort();
     };
-  }, [hazard, mlRefresh]);
+  }, [hazard, mlRefresh, user]);
 
   useEffect(() => {
+    if (!user) return undefined;
     const controller = new AbortController();
     let current = true;
     setEventRiskState({ status: 'loading', records: [], count: null, error: '' });
@@ -184,9 +180,10 @@ export default function App() {
       current = false;
       controller.abort();
     };
-  }, [hazard, mlRefresh]);
+  }, [hazard, mlRefresh, user]);
 
   useEffect(() => {
+    if (!user) return undefined;
     const controller = new AbortController();
     setAssetStatus('loading');
     setAssetError('');
@@ -215,10 +212,10 @@ export default function App() {
       });
 
     return () => controller.abort();
-  }, [assetReload]);
+  }, [assetReload, user]);
 
   useEffect(() => {
-    if (assetStatus !== 'success') return undefined;
+    if (assetStatus !== 'success' || !user) return undefined;
 
     const controller = new AbortController();
     const requestId = ++latestRiskRequest.current;
@@ -249,7 +246,7 @@ export default function App() {
       controller.abort();
       if (requestId === latestRiskRequest.current) latestRiskRequest.current += 1;
     };
-  }, [assetStatus, committedSeverities, riskRequestRevision, riskRetry]);
+  }, [assetStatus, committedSeverities, riskRequestRevision, riskRetry, user]);
 
   const riskByAssetId = useMemo(
     () => new Map((riskResult?.assets ?? []).map((record) => [record.Asset_ID, record])),
@@ -301,38 +298,16 @@ export default function App() {
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'resilmap-assets.csv'; anchor.click(); URL.revokeObjectURL(url);
   };
 
-  function completeDemoLogin(email) {
-    try {
-      window.localStorage.setItem(DEMO_SESSION_KEY, 'active');
-      window.localStorage.setItem(DEMO_EMAIL_KEY, email);
-    } catch {
-      // Keep the current browser session usable when storage is unavailable.
-    }
-    setDemoEmail(email);
-    setDemoAuthenticated(true);
-    setPage('dashboard');
-    window.location.hash = 'dashboard';
+  if (authStatus !== 'ready') return <AuthLoadingPage/>;
+  if (!user) {
+    if (page === 'login') return <LoginPage/>;
+    if (page === 'register') return <RegisterPage/>;
+    if (page === 'forgot-password') return <ForgotPasswordPage/>;
+    if (page === 'reset-password') return <ResetPasswordPage/>;
+    return <WelcomePage/>;
   }
 
-  function logoutDemoSession() {
-    try {
-      window.localStorage.removeItem(DEMO_SESSION_KEY);
-      window.localStorage.removeItem(DEMO_EMAIL_KEY);
-    } catch {
-      // The in-memory session still returns to the welcome page.
-    }
-    setDemoAuthenticated(false);
-    setPage('welcome');
-    window.location.hash = 'welcome';
-  }
-
-  if (!demoAuthenticated) {
-    return page === 'login'
-      ? <DemoLoginPage onSuccess={completeDemoLogin}/>
-      : <WelcomePage/>;
-  }
-
-  return <AppShell page={page} apiOnline={apiOnline} userEmail={demoEmail} onLogout={logoutDemoSession}><div className="dashboard-wrap">
+  return <AppShell page={page} apiOnline={apiOnline} userEmail={user.email} onLogout={async () => { await logout(); window.location.hash = 'welcome'; }}><div className="dashboard-wrap">
       {page === 'dashboard' && <>
         <div className="page-heading">
           <div>

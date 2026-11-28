@@ -1,4 +1,4 @@
-const DEFAULT_API_URL = 'http://127.0.0.1:8000';
+const DEFAULT_API_URL = 'http://localhost:8000';
 
 export const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
 
@@ -10,17 +10,19 @@ export class ApiError extends Error {
   }
 }
 
-async function requestJson(path, { method = 'GET', body, signal } = {}) {
+async function requestJson(path, { method = 'GET', body, signal, headers: extraHeaders = {}, credentials = 'include' } = {}) {
   let response;
 
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
-      headers: body === undefined ? { Accept: 'application/json' } : {
+      headers: {
         Accept: 'application/json',
-        'Content-Type': 'application/json',
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...extraHeaders,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
+      credentials,
       signal,
     });
   } catch (error) {
@@ -73,6 +75,16 @@ async function requestJson(path, { method = 'GET', body, signal } = {}) {
 
   return data;
 }
+
+export function authMe({ signal } = {}) { return requestJson('/auth/me', { signal }); }
+export function authRegister(payload) { return requestJson('/auth/register', { method: 'POST', body: payload }); }
+export function authLogin(payload) { return requestJson('/auth/login', { method: 'POST', body: payload }); }
+export function authLogout(token) {
+  return requestJson('/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': token } });
+}
+export function authForgotPassword(email) { return requestJson('/auth/forgot-password', { method: 'POST', body: { email } }); }
+export function authResetPassword(token, password) { return requestJson('/auth/reset-password', { method: 'POST', body: { token, password } }); }
+export function authGoogleUrl() { return `${API_BASE_URL}/auth/google`; }
 
 export function getHealth({ signal } = {}) {
   return requestJson('/health', { signal });
