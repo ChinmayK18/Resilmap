@@ -1,0 +1,45 @@
+{
+  "assets_total": 1296,
+  "assets_by_type": {
+    "Hospital": 1284,
+    "Power Station": 8,
+    "Substation": 4
+  },
+  "assets_by_data_quality": {
+    "ok": 946,
+    "missing_coordinates": 350
+  },
+  "missing_coordinates_by_type": {
+    "Hospital": 342,
+    "Power Station": 8
+  },
+  "edges_total": 377,
+  "edges_by_evidence_status": {
+    "inferred": 377
+  },
+  "source_links_total": 381,
+  "unresolved_links": [
+    {
+      "substation": "220kV MULUND",
+      "hospital": "Surya Eye Institute and Research Centre Pvt Ltd",
+      "reason": "2 hospitals share this name; 2 match the stated distance"
+    },
+    {
+      "substation": "220kV MULUND",
+      "hospital": "Surya Eye Institute and Research Centre Pvt Ltd",
+      "reason": "2 hospitals share this name; 2 match the stated distance"
+    },
+    {
+      "substation": "220kV GIS BHANDUP",
+      "hospital": "Surya Eye Institute and Research Centre Pvt Ltd",
+      "reason": "2 hospitals share this name; 2 match the stated distance"
+    },
+    {
+      "substation": "220kV GIS BHANDUP",
+      "hospital": "Surya Eye Institute and Research Centre Pvt Ltd",
+      "reason": "2 hospitals share this name; 2 match the stated distance"
+    }
+  ],
+  "scenario_assets": 3,
+  "scenario_edges": 5
+}

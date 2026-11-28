@@ -1,0 +1,16 @@
+{
+  "fixture_origin": "hand_written_sample",
+  "captured_at": null,
+  "provider": "Sample fixture (hand-written, not real data)",
+  "data_kind": "sample",
+  "observed_at": null,
+  "valid_from": null,
+  "valid_to": null,
+  "temperature_c": 31.0,
+  "humidity_percent": 78,
+  "precipitation_mm": 2.4,
+  "wind_speed_kmh": 14.0,
+  "weather_code": 61,
+  "precipitation_basis": "sample value",
+  "note": "Placeholder so the app works offline. Replace with a real captured snapshot: python scripts/refresh_hazard_fixture.py"
+}

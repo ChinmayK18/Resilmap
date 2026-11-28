@@ -1,0 +1,6 @@
+edge_id,from_asset_id,to_asset_id,dependency_type,direction,impact_rule,evidence_status,source,confidence,strength,distance_km,notes
+S_SUB_1_WTR,SUB_1,SCN_WTR_1,power_supply,from_to,power_loss_after_backup,scenario,scenario_definition,assumed,,,Scenario-defined: assumed power feed
+S_SUB_1_TEL,SUB_1,SCN_TEL_1,power_supply,from_to,power_loss_after_backup,scenario,scenario_definition,assumed,,,Scenario-defined: assumed power feed
+S_SUB_1_FIRE,SUB_1,SCN_FIRE_1,power_supply,from_to,power_loss_after_backup,scenario,scenario_definition,assumed,,,Scenario-defined: assumed power feed
+S_WTR_HOSP,SCN_WTR_1,HOS_1157,water_supply,from_to,supply_loss_degrades_service,scenario,scenario_definition,assumed,,,Scenario-defined: hospital assumed to depend on this water supply
+S_TEL_FIRE,SCN_TEL_1,SCN_FIRE_1,communications,from_to,supply_loss_degrades_service,scenario,scenario_definition,assumed,,,Scenario-defined: dispatch assumed to depend on this tower

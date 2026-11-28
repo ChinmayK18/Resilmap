@@ -1,0 +1,748 @@
+{
+  "engine_version": "optimizer-v2",
+  "kind": "modelled comparison under assumptions; not a forecast",
+  "objective": {
+    "name": "mean_usci",
+    "definition": "time-averaged USCI over the horizon (exact, piecewise constant)"
+  },
+  "inputs": {
+    "initial_failures": [
+      {
+        "asset_id": "SUB_1",
+        "at_hour": 0.0,
+        "basis": "assumed scenario failure (not predicted from hazard data)"
+      }
+    ],
+    "time_steps_h": [
+      0.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0
+    ],
+    "horizon_h": 12.0,
+    "backup_hours_by_type": {
+      "Fire Station": 12.0,
+      "Hospital": 8.0,
+      "Pumping Station": 4.0,
+      "Telecom Tower": 4.0
+    },
+    "backup_hours_by_asset": {},
+    "default_threshold": 0.5,
+    "service_thresholds": {},
+    "usci_weights": {
+      "energy": 0.3,
+      "healthcare": 0.4,
+      "public_safety": 0.1,
+      "telecom": 0.1,
+      "water": 0.1
+    },
+    "budget": 14.0,
+    "resource_limits": {
+      "crews": 5.0
+    },
+    "max_candidates": 12,
+    "min_gain": 0.001,
+    "catalog": [
+      {
+        "action_id": "fuel_reserve",
+        "name": "Extend hospital fuel reserve",
+        "eligible_targets": {
+          "asset_types": [
+            "Hospital"
+          ]
+        },
+        "cost": 2.0,
+        "resource_requirements": {
+          "crews": 1
+        },
+        "lead_time_h": 2.0,
+        "effect_model": {
+          "type": "extend_backup",
+          "hours": 12.0
+        },
+        "evidence_basis": "assumed",
+        "constraints": {
+          "max_per_target": 1
+        }
+      },
+      {
+        "action_id": "backup_top_up",
+        "name": "Battery / fuel top-up for pump, tower or fire station",
+        "eligible_targets": {
+          "asset_types": [
+            "Pumping Station",
+            "Telecom Tower",
+            "Fire Station"
+          ]
+        },
+        "cost": 1.5,
+        "resource_requirements": {
+          "crews": 1
+        },
+        "lead_time_h": 2.0,
+        "effect_model": {
+          "type": "extend_backup",
+          "hours": 8.0
+        },
+        "evidence_basis": "assumed",
+        "constraints": {
+          "max_per_target": 1
+        }
+      },
+      {
+        "action_id": "mobile_generator",
+        "name": "Deploy a mobile generator at one site",
+        "eligible_targets": {
+          "asset_types": [
+            "Hospital",
+            "Pumping Station",
+            "Telecom Tower",
+            "Fire Station"
+          ]
+        },
+        "cost": 5.0,
+        "resource_requirements": {
+          "crews": 2
+        },
+        "lead_time_h": 6.0,
+        "effect_model": {
+          "type": "protect_supply",
+          "dependency_type": "power_supply"
+        },
+        "evidence_basis": "assumed",
+        "constraints": {
+          "max_per_target": 1
+        }
+      },
+      {
+        "action_id": "feeder_restoration",
+        "name": "Restore power to a substation's dependents via an alternate feed",
+        "eligible_targets": {
+          "asset_types": [
+            "Substation"
+          ]
+        },
+        "cost": 12.0,
+        "resource_requirements": {
+          "crews": 4
+        },
+        "lead_time_h": 6.0,
+        "effect_model": {
+          "type": "protect_downstream",
+          "dependency_type": "power_supply"
+        },
+        "evidence_basis": "assumed",
+        "constraints": {
+          "max_per_target": 1
+        }
+      }
+    ],
+    "graph_fingerprint": "7541a3c2fdacc6c0"
+  },
+  "method": {
+    "search": "exhaustive over all feasible subsets of the kept candidates (each re-simulated with the real cascade engine)",
+    "optimal_within": "all useful candidates",
+    "screened_by_heuristic": false,
+    "candidates_generated": 235,
+    "candidates_kept": 3,
+    "feasible_subsets_evaluated": 7,
+    "tie_break": "higher objective, then lower cost, then fewer actions, then action id",
+    "min_gain": 0.001,
+    "min_gain_note": "candidates whose standalone gain is below min_gain are not searched (assumed materiality threshold; set min_gain=0 to disable). Spending is not forced: unspent budget is shown.",
+    "targets_not_affected_in_baseline_not_considered": 2341,
+    "assumptions": "costs, crews, lead times and effect sizes are assumed placeholders"
+  },
+  "baseline": {
+    "objective_value": 0.745176,
+    "usci": {
+      "weights": {
+        "energy": 0.3,
+        "healthcare": 0.4,
+        "public_safety": 0.1,
+        "telecom": 0.1,
+        "water": 0.1
+      },
+      "weights_basis": "assumed: supplied by the user",
+      "curve": [
+        {
+          "hour": 0.0,
+          "usci": 0.925,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 2.0,
+          "usci": 0.925,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 4.0,
+          "usci": 0.724396,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.998491,
+            "public_safety": 0.6,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        },
+        {
+          "hour": 8.0,
+          "usci": 0.586132,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.65283,
+            "public_safety": 0.6,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        },
+        {
+          "hour": 12.0,
+          "usci": 0.546132,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.65283,
+            "public_safety": 0.2,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        }
+      ],
+      "by_step": {
+        "0": 0.925,
+        "2": 0.925,
+        "4": 0.724396,
+        "8": 0.586132,
+        "12": 0.546132
+      },
+      "minimum": 0.546132,
+      "note": "Aggregate only; read it together with the per-service values."
+    },
+    "services": {
+      "energy": {
+        "availability_by_step": {
+          "0": 0.75,
+          "2": 0.75,
+          "4": 0.75,
+          "8": 0.75,
+          "12": 0.75
+        },
+        "minimum_availability": 0.75,
+        "survival_time_h": null,
+        "survival_status": "threshold not crossed within horizon"
+      },
+      "healthcare": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.998491,
+          "8": 0.65283,
+          "12": 0.65283
+        },
+        "minimum_availability": 0.65283,
+        "survival_time_h": null,
+        "survival_status": "threshold not crossed within horizon"
+      },
+      "public_safety": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.6,
+          "8": 0.6,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 12.0,
+        "survival_status": "crossed"
+      },
+      "telecom": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.2,
+          "8": 0.2,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 4.0,
+        "survival_status": "crossed"
+      },
+      "water": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.2,
+          "8": 0.2,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 4.0,
+        "survival_status": "crossed"
+      }
+    },
+    "summary": {
+      "assets_affected": 119,
+      "assets_failed_within_horizon": 119,
+      "assets_degraded_only": 0,
+      "first_cascade_failure_h": 4.0,
+      "uses_inferred_links": true,
+      "uses_scenario_links": true,
+      "horizon_h": 12.0
+    },
+    "protected_supply": []
+  },
+  "intervention": {
+    "objective_value": 0.878711,
+    "usci": {
+      "weights": {
+        "energy": 0.3,
+        "healthcare": 0.4,
+        "public_safety": 0.1,
+        "telecom": 0.1,
+        "water": 0.1
+      },
+      "weights_basis": "assumed: supplied by the user",
+      "curve": [
+        {
+          "hour": 0.0,
+          "usci": 0.925,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 2.0,
+          "usci": 0.925,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 4.0,
+          "usci": 0.925,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 8.0,
+          "usci": 0.786132,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.65283,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 12.0,
+          "usci": 0.546132,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.65283,
+            "public_safety": 0.2,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        }
+      ],
+      "by_step": {
+        "0": 0.925,
+        "2": 0.925,
+        "4": 0.925,
+        "8": 0.786132,
+        "12": 0.546132
+      },
+      "minimum": 0.546132,
+      "note": "Aggregate only; read it together with the per-service values."
+    },
+    "services": {
+      "energy": {
+        "availability_by_step": {
+          "0": 0.75,
+          "2": 0.75,
+          "4": 0.75,
+          "8": 0.75,
+          "12": 0.75
+        },
+        "minimum_availability": 0.75,
+        "survival_time_h": null,
+        "survival_status": "threshold not crossed within horizon"
+      },
+      "healthcare": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 0.65283,
+          "12": 0.65283
+        },
+        "minimum_availability": 0.65283,
+        "survival_time_h": null,
+        "survival_status": "threshold not crossed within horizon"
+      },
+      "public_safety": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 12.0,
+        "survival_status": "crossed"
+      },
+      "telecom": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 12.0,
+        "survival_status": "crossed"
+      },
+      "water": {
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 1.0,
+          "8": 1.0,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 12.0,
+        "survival_status": "crossed"
+      }
+    },
+    "summary": {
+      "assets_affected": 119,
+      "assets_failed_within_horizon": 119,
+      "assets_degraded_only": 0,
+      "first_cascade_failure_h": 8.0,
+      "uses_inferred_links": true,
+      "uses_scenario_links": true,
+      "horizon_h": 12.0
+    },
+    "protected_supply": []
+  },
+  "comparison": {
+    "objective_delta": 0.133535,
+    "usci_minimum": {
+      "baseline": 0.546132,
+      "intervention": 0.546132,
+      "delta": 0.0
+    },
+    "per_service": {
+      "energy": {
+        "minimum_availability": {
+          "baseline": 0.75,
+          "intervention": 0.75,
+          "delta": 0.0
+        },
+        "survival_time_h": {
+          "baseline": null,
+          "intervention": null
+        },
+        "survival_status": {
+          "baseline": "threshold not crossed within horizon",
+          "intervention": "threshold not crossed within horizon"
+        }
+      },
+      "healthcare": {
+        "minimum_availability": {
+          "baseline": 0.65283,
+          "intervention": 0.65283,
+          "delta": 0.0
+        },
+        "survival_time_h": {
+          "baseline": null,
+          "intervention": null
+        },
+        "survival_status": {
+          "baseline": "threshold not crossed within horizon",
+          "intervention": "threshold not crossed within horizon"
+        }
+      },
+      "public_safety": {
+        "minimum_availability": {
+          "baseline": 0.2,
+          "intervention": 0.2,
+          "delta": 0.0
+        },
+        "survival_time_h": {
+          "baseline": 12.0,
+          "intervention": 12.0
+        },
+        "survival_status": {
+          "baseline": "crossed",
+          "intervention": "crossed"
+        }
+      },
+      "telecom": {
+        "minimum_availability": {
+          "baseline": 0.2,
+          "intervention": 0.2,
+          "delta": 0.0
+        },
+        "survival_time_h": {
+          "baseline": 4.0,
+          "intervention": 12.0
+        },
+        "survival_status": {
+          "baseline": "crossed",
+          "intervention": "crossed"
+        }
+      },
+      "water": {
+        "minimum_availability": {
+          "baseline": 0.2,
+          "intervention": 0.2,
+          "delta": 0.0
+        },
+        "survival_time_h": {
+          "baseline": 4.0,
+          "intervention": 12.0
+        },
+        "survival_status": {
+          "baseline": "crossed",
+          "intervention": "crossed"
+        }
+      }
+    },
+    "same_scenario_and_rules": true
+  },
+  "selected_actions": [
+    {
+      "action_id": "backup_top_up",
+      "name": "Battery / fuel top-up for pump, tower or fire station",
+      "target": "SCN_TEL_1",
+      "target_name": "Scenario telecom tower (illustrative)",
+      "target_is_scenario": true,
+      "cost": 1.5,
+      "resources": {
+        "crews": 1
+      },
+      "lead_time_h": 2.0,
+      "effect": {
+        "type": "extend_backup",
+        "hours": 8.0
+      },
+      "assets_reached": [
+        "SCN_TEL_1"
+      ],
+      "assets_too_late_for": [],
+      "standalone_gain": 0.08,
+      "marginal_gain_in_chosen_set": 0.08,
+      "tied_alternatives": 0,
+      "evidence_basis": "assumed"
+    },
+    {
+      "action_id": "backup_top_up",
+      "name": "Battery / fuel top-up for pump, tower or fire station",
+      "target": "SCN_WTR_1",
+      "target_name": "Scenario pumping station (illustrative)",
+      "target_is_scenario": true,
+      "cost": 1.5,
+      "resources": {
+        "crews": 1
+      },
+      "lead_time_h": 2.0,
+      "effect": {
+        "type": "extend_backup",
+        "hours": 8.0
+      },
+      "assets_reached": [
+        "SCN_WTR_1"
+      ],
+      "assets_too_late_for": [],
+      "standalone_gain": 0.053535,
+      "marginal_gain_in_chosen_set": 0.053535,
+      "tied_alternatives": 0,
+      "evidence_basis": "assumed"
+    }
+  ],
+  "budget_used": {
+    "cost": 3.0,
+    "budget": 14.0,
+    "remaining": 11.0,
+    "resources_used": {
+      "crews": 2.0
+    },
+    "resource_limits": {
+      "crews": 5.0
+    }
+  },
+  "rejected_actions": [
+    {
+      "action_id": "mobile_generator",
+      "target": "SCN_TEL_1",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "ineligible: lead time 6 h is later than the asset's baseline time to failure (4 h)"
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "SCN_WTR_1",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "ineligible: lead time 6 h is later than the asset's baseline time to failure (4 h)"
+    },
+    {
+      "action_id": "fuel_reserve",
+      "target": "HOS_1031",
+      "cost": 2.0,
+      "lead_time_h": 2.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "fuel_reserve",
+      "target": "HOS_1041",
+      "cost": 2.0,
+      "lead_time_h": 2.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "fuel_reserve",
+      "target": "HOS_1042",
+      "cost": 2.0,
+      "lead_time_h": 2.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "fuel_reserve",
+      "target": "HOS_1045",
+      "cost": 2.0,
+      "lead_time_h": 2.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "fuel_reserve",
+      "target": "HOS_1047",
+      "cost": 2.0,
+      "lead_time_h": 2.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "backup_top_up",
+      "target": "SCN_FIRE_1",
+      "cost": 1.5,
+      "lead_time_h": 2.0,
+      "reason": "no modelled benefit in this scenario"
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "HOS_1031",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "HOS_1041",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "HOS_1042",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "HOS_1045",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "HOS_1047",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "below materiality threshold: gain 0.000403 < min_gain 0.001",
+      "standalone_gain": 0.000403
+    },
+    {
+      "action_id": "mobile_generator",
+      "target": "SCN_FIRE_1",
+      "cost": 5.0,
+      "lead_time_h": 6.0,
+      "reason": "no modelled benefit in this scenario"
+    },
+    {
+      "action_id": "feeder_restoration",
+      "target": "SUB_1",
+      "cost": 12.0,
+      "lead_time_h": 6.0,
+      "reason": "not selected: the budget / resource limits are better spent on the chosen set",
+      "standalone_gain": 0.046088
+    }
+  ],
+  "rejected_counts": {
+    "ineligible": 2,
+    "below materiality threshold": 230,
+    "no modelled benefit in this scenario": 2,
+    "not selected": 1
+  },
+  "rejected_listing": {
+    "total": 235,
+    "shown": 15,
+    "per_reason_limit": 10,
+    "note": "rejected_counts always covers every rejected candidate"
+  },
+  "warnings": [
+    "Service 'public_safety' is defined only by illustrative scenario assets, not real data.",
+    "Service 'telecom' is defined only by illustrative scenario assets, not real data.",
+    "Service 'water' is defined only by illustrative scenario assets, not real data.",
+    "Assets with no dependency edges are not part of any service curve; their status is unknown.",
+    "Some selected actions target illustrative scenario assets; their modelled benefit is not a real-world benefit. USCI weights strongly drive this ranking."
+  ],
+  "uncertainty_notes": [
+    "Benefit depends on the assumed effect sizes, the USCI weights and the hypothetical outage; it is not a prediction of real-world outcomes.",
+    "Dependency links are proximity-based inferences unless labelled otherwise."
+  ],
+  "human_review": "Decision support only. A person must review and approve any action.",
+  "run_id": "opt_59841fe52628"
+}

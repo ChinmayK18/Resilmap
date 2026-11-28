@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from models.schemas import RawHazardInput
+from services.hazard_ingestion import get_current_hazards
 from risk_engine.hazard_scoring import (
     heat_severity,
     rainfall_severity,
@@ -39,3 +40,10 @@ def get_scenarios():
         "moderate_compound_event": {"heat": 45, "flood": 45, "geomagnetic": 45},
         "compound_disaster": {"heat": 80, "flood": 60, "geomagnetic": 90},
     }
+
+
+@router.get("/current")
+def current_hazards():
+    """Normalized latest hazards with source, timestamp, data kind and retrieval status.
+    Falls back (clearly labelled) to the last good reading, then to a saved fixture."""
+    return get_current_hazards()

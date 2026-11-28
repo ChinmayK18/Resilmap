@@ -1,0 +1,7347 @@
+{
+  "engine_version": "cascade-v1",
+  "kind": "what-if simulation under stated assumptions; not a prediction and not a probability",
+  "inputs": {
+    "initial_failures": [
+      {
+        "asset_id": "SUB_1",
+        "at_hour": 0.0,
+        "basis": "assumed scenario failure (not predicted from hazard data)"
+      }
+    ],
+    "time_steps_h": [
+      0.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0
+    ],
+    "horizon_h": 12.0,
+    "backup_hours_by_type": {
+      "Fire Station": 12.0,
+      "Hospital": 8.0,
+      "Pumping Station": 4.0,
+      "Telecom Tower": 4.0
+    },
+    "backup_hours_by_asset": {},
+    "graph_fingerprint": "7541a3c2fdacc6c0",
+    "service_model": {
+      "default_threshold": 0.7,
+      "service_thresholds": {},
+      "usci_weights": {
+        "energy": 0.2,
+        "healthcare": 0.2,
+        "public_safety": 0.2,
+        "telecom": 0.2,
+        "water": 0.2
+      },
+      "sensitivity": true
+    }
+  },
+  "model_rules": {
+    "failed_below_availability": 0.5,
+    "impact_rules": {
+      "power_loss_after_backup": {
+        "delay": "backup_hours",
+        "factor": 0.2,
+        "description": "Supply lost -> asset runs on backup for its backup hours -> then drops to 0.2 availability.",
+        "provenance": "assumed"
+      },
+      "supply_loss_degrades_service": {
+        "delay": 0,
+        "factor": 0.6,
+        "description": "Supply lost -> service immediately drops to 0.6 availability.",
+        "provenance": "assumed"
+      }
+    },
+    "supply_group": "edges into one asset with the same dependency_type and impact_rule; the group is lost only when ALL of its suppliers have failed",
+    "restoration": "not modelled",
+    "provenance": "assumed"
+  },
+  "timeline": [
+    {
+      "hour": 0.0,
+      "failed_count": 1,
+      "degraded_count": 0,
+      "failed": [
+        "SUB_1"
+      ],
+      "degraded": [],
+      "by_sector": {
+        "energy": {
+          "failed": 1,
+          "degraded": 0
+        }
+      }
+    },
+    {
+      "hour": 2.0,
+      "failed_count": 1,
+      "degraded_count": 0,
+      "failed": [
+        "SUB_1"
+      ],
+      "degraded": [],
+      "by_sector": {
+        "energy": {
+          "failed": 1,
+          "degraded": 0
+        }
+      }
+    },
+    {
+      "hour": 4.0,
+      "failed_count": 3,
+      "degraded_count": 2,
+      "failed": [
+        "SUB_1",
+        "SCN_TEL_1",
+        "SCN_WTR_1"
+      ],
+      "degraded": [
+        "HOS_1157",
+        "SCN_FIRE_1"
+      ],
+      "by_sector": {
+        "energy": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "telecom": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "water": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "healthcare": {
+          "failed": 0,
+          "degraded": 1
+        },
+        "public_safety": {
+          "failed": 0,
+          "degraded": 1
+        }
+      }
+    },
+    {
+      "hour": 8.0,
+      "failed_count": 118,
+      "degraded_count": 1,
+      "failed": [
+        "SUB_1",
+        "SCN_TEL_1",
+        "SCN_WTR_1",
+        "HOS_1157",
+        "HOS_1031",
+        "HOS_1041",
+        "HOS_1042",
+        "HOS_1045",
+        "HOS_1047",
+        "HOS_1049",
+        "HOS_1057",
+        "HOS_1062",
+        "HOS_1069",
+        "HOS_1071",
+        "HOS_1074",
+        "HOS_1078",
+        "HOS_1080",
+        "HOS_1082",
+        "HOS_1084",
+        "HOS_1087",
+        "HOS_1088",
+        "HOS_1089",
+        "HOS_1090",
+        "HOS_1091",
+        "HOS_1098",
+        "HOS_1100",
+        "HOS_1113",
+        "HOS_1118",
+        "HOS_1122",
+        "HOS_1123",
+        "HOS_1128",
+        "HOS_1130",
+        "HOS_1132",
+        "HOS_1150",
+        "HOS_1151",
+        "HOS_1152",
+        "HOS_1155",
+        "HOS_1158",
+        "HOS_1159",
+        "HOS_1161",
+        "HOS_1164",
+        "HOS_1175",
+        "HOS_1178",
+        "HOS_1234",
+        "HOS_1261",
+        "HOS_1277",
+        "HOS_2",
+        "HOS_22",
+        "HOS_389",
+        "HOS_49",
+        "HOS_539",
+        "HOS_545",
+        "HOS_567",
+        "HOS_574",
+        "HOS_580",
+        "HOS_583",
+        "HOS_587",
+        "HOS_593",
+        "HOS_600",
+        "HOS_608",
+        "HOS_617",
+        "HOS_623",
+        "HOS_624",
+        "HOS_625",
+        "HOS_626",
+        "HOS_627",
+        "HOS_630",
+        "HOS_634",
+        "HOS_635",
+        "HOS_636",
+        "HOS_637",
+        "HOS_638",
+        "HOS_639",
+        "HOS_641",
+        "HOS_642",
+        "HOS_643",
+        "HOS_644",
+        "HOS_646",
+        "HOS_647",
+        "HOS_648",
+        "HOS_650",
+        "HOS_652",
+        "HOS_656",
+        "HOS_659",
+        "HOS_662",
+        "HOS_667",
+        "HOS_676",
+        "HOS_677",
+        "HOS_678",
+        "HOS_683",
+        "HOS_684",
+        "HOS_685",
+        "HOS_688",
+        "HOS_690",
+        "HOS_692",
+        "HOS_694",
+        "HOS_695",
+        "HOS_698",
+        "HOS_699",
+        "HOS_700",
+        "HOS_701",
+        "HOS_702",
+        "HOS_703",
+        "HOS_704",
+        "HOS_705",
+        "HOS_706",
+        "HOS_707",
+        "HOS_708",
+        "HOS_709",
+        "HOS_711",
+        "HOS_712",
+        "HOS_713",
+        "HOS_717",
+        "HOS_718",
+        "HOS_719",
+        "HOS_720",
+        "HOS_728",
+        "HOS_921"
+      ],
+      "degraded": [
+        "SCN_FIRE_1"
+      ],
+      "by_sector": {
+        "energy": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "telecom": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "water": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "healthcare": {
+          "failed": 115,
+          "degraded": 0
+        },
+        "public_safety": {
+          "failed": 0,
+          "degraded": 1
+        }
+      }
+    },
+    {
+      "hour": 12.0,
+      "failed_count": 119,
+      "degraded_count": 0,
+      "failed": [
+        "SUB_1",
+        "SCN_TEL_1",
+        "SCN_WTR_1",
+        "HOS_1157",
+        "HOS_1031",
+        "HOS_1041",
+        "HOS_1042",
+        "HOS_1045",
+        "HOS_1047",
+        "HOS_1049",
+        "HOS_1057",
+        "HOS_1062",
+        "HOS_1069",
+        "HOS_1071",
+        "HOS_1074",
+        "HOS_1078",
+        "HOS_1080",
+        "HOS_1082",
+        "HOS_1084",
+        "HOS_1087",
+        "HOS_1088",
+        "HOS_1089",
+        "HOS_1090",
+        "HOS_1091",
+        "HOS_1098",
+        "HOS_1100",
+        "HOS_1113",
+        "HOS_1118",
+        "HOS_1122",
+        "HOS_1123",
+        "HOS_1128",
+        "HOS_1130",
+        "HOS_1132",
+        "HOS_1150",
+        "HOS_1151",
+        "HOS_1152",
+        "HOS_1155",
+        "HOS_1158",
+        "HOS_1159",
+        "HOS_1161",
+        "HOS_1164",
+        "HOS_1175",
+        "HOS_1178",
+        "HOS_1234",
+        "HOS_1261",
+        "HOS_1277",
+        "HOS_2",
+        "HOS_22",
+        "HOS_389",
+        "HOS_49",
+        "HOS_539",
+        "HOS_545",
+        "HOS_567",
+        "HOS_574",
+        "HOS_580",
+        "HOS_583",
+        "HOS_587",
+        "HOS_593",
+        "HOS_600",
+        "HOS_608",
+        "HOS_617",
+        "HOS_623",
+        "HOS_624",
+        "HOS_625",
+        "HOS_626",
+        "HOS_627",
+        "HOS_630",
+        "HOS_634",
+        "HOS_635",
+        "HOS_636",
+        "HOS_637",
+        "HOS_638",
+        "HOS_639",
+        "HOS_641",
+        "HOS_642",
+        "HOS_643",
+        "HOS_644",
+        "HOS_646",
+        "HOS_647",
+        "HOS_648",
+        "HOS_650",
+        "HOS_652",
+        "HOS_656",
+        "HOS_659",
+        "HOS_662",
+        "HOS_667",
+        "HOS_676",
+        "HOS_677",
+        "HOS_678",
+        "HOS_683",
+        "HOS_684",
+        "HOS_685",
+        "HOS_688",
+        "HOS_690",
+        "HOS_692",
+        "HOS_694",
+        "HOS_695",
+        "HOS_698",
+        "HOS_699",
+        "HOS_700",
+        "HOS_701",
+        "HOS_702",
+        "HOS_703",
+        "HOS_704",
+        "HOS_705",
+        "HOS_706",
+        "HOS_707",
+        "HOS_708",
+        "HOS_709",
+        "HOS_711",
+        "HOS_712",
+        "HOS_713",
+        "HOS_717",
+        "HOS_718",
+        "HOS_719",
+        "HOS_720",
+        "HOS_728",
+        "HOS_921",
+        "SCN_FIRE_1"
+      ],
+      "degraded": [],
+      "by_sector": {
+        "energy": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "telecom": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "water": {
+          "failed": 1,
+          "degraded": 0
+        },
+        "healthcare": {
+          "failed": 115,
+          "degraded": 0
+        },
+        "public_safety": {
+          "failed": 1,
+          "degraded": 0
+        }
+      }
+    }
+  ],
+  "failure_order": [
+    {
+      "asset_id": "SUB_1",
+      "failed_at_h": 0.0
+    },
+    {
+      "asset_id": "SCN_TEL_1",
+      "failed_at_h": 4.0
+    },
+    {
+      "asset_id": "SCN_WTR_1",
+      "failed_at_h": 4.0
+    },
+    {
+      "asset_id": "HOS_1157",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1031",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1041",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1042",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1045",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1047",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1049",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1057",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1062",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1069",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1071",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1074",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1078",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1080",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1082",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1084",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1087",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1088",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1089",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1090",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1091",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1098",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1100",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1113",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1118",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1122",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1123",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1128",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1130",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1132",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1150",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1151",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1152",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1155",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1158",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1159",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1161",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1164",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1175",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1178",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1234",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1261",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_1277",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_2",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_22",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_389",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_49",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_539",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_545",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_567",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_574",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_580",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_583",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_587",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_593",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_600",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_608",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_617",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_623",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_624",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_625",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_626",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_627",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_630",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_634",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_635",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_636",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_637",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_638",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_639",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_641",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_642",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_643",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_644",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_646",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_647",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_648",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_650",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_652",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_656",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_659",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_662",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_667",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_676",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_677",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_678",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_683",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_684",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_685",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_688",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_690",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_692",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_694",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_695",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_698",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_699",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_700",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_701",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_702",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_703",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_704",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_705",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_706",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_707",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_708",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_709",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_711",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_712",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_713",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_717",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_718",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_719",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_720",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_728",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "HOS_921",
+      "failed_at_h": 8.0
+    },
+    {
+      "asset_id": "SCN_FIRE_1",
+      "failed_at_h": 12.0
+    }
+  ],
+  "affected_assets": [
+    {
+      "asset_id": "SUB_1",
+      "name": "220kV BORIVALI",
+      "asset_type": "Substation",
+      "sector": "energy",
+      "is_scenario": false,
+      "tier": 0,
+      "initial_failure": true,
+      "initial_failure_at_h": 0.0,
+      "degraded_at_h": 0.0,
+      "failed_at_h": 0.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 0.0,
+        "2": 0.0,
+        "4": 0.0,
+        "8": 0.0,
+        "12": 0.0
+      },
+      "causes": [],
+      "chain_evidence": null,
+      "causal_paths": []
+    },
+    {
+      "asset_id": "SCN_TEL_1",
+      "name": "Scenario telecom tower (illustrative)",
+      "asset_type": "Telecom Tower",
+      "sector": "telecom",
+      "is_scenario": true,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 4.0,
+      "failed_at_h": 4.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 0.2,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_TEL"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 4.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 4.0,
+          "link_evidence": "scenario"
+        }
+      ],
+      "chain_evidence": "scenario",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "SCN_TEL_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_TEL"
+          ],
+          "weakest_evidence": "scenario"
+        }
+      ]
+    },
+    {
+      "asset_id": "SCN_WTR_1",
+      "name": "Scenario pumping station (illustrative)",
+      "asset_type": "Pumping Station",
+      "sector": "water",
+      "is_scenario": true,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 4.0,
+      "failed_at_h": 4.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 0.2,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_WTR"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 4.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 4.0,
+          "link_evidence": "scenario"
+        }
+      ],
+      "chain_evidence": "scenario",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "SCN_WTR_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_WTR"
+          ],
+          "weakest_evidence": "scenario"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1157",
+      "name": "Paramount Ganpati Health Care - Kandivali",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 4.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 0.6,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "water_supply",
+          "impact_rule": "supply_loss_degrades_service",
+          "suppliers": [
+            "SCN_WTR_1"
+          ],
+          "edge_ids": [
+            "S_WTR_HOSP"
+          ],
+          "supply_lost_at_h": 4.0,
+          "delay_h": 0.0,
+          "delay_basis": "rule",
+          "availability_after": 0.6,
+          "takes_effect_at_h": 4.0,
+          "link_evidence": "scenario"
+        },
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1157"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1157"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1157"
+          ],
+          "weakest_evidence": "inferred"
+        },
+        {
+          "path": [
+            "SUB_1",
+            "SCN_WTR_1",
+            "HOS_1157"
+          ],
+          "edge_ids": [
+            "S_SUB_1_WTR",
+            "S_WTR_HOSP"
+          ],
+          "weakest_evidence": "scenario"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1031",
+      "name": "Shraddha Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1031"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1031"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1031"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1041",
+      "name": "Bhargav Medical Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1041"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1041"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1041"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1042",
+      "name": "Dr. Abhijit Mahadeo Valanju",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1042"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1042"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1042"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1045",
+      "name": "Rajendra Maternity and Surgical Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1045"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1045"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1045"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1047",
+      "name": "Aastha Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1047"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1047"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1047"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1049",
+      "name": "Anand Medical Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1049"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1049"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1049"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1057",
+      "name": "Bhagat Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1057"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1057"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1057"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1062",
+      "name": "Dr. Alok Shahs Iccu and Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1062"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1062"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1062"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1069",
+      "name": "Lancelot Dialysis Unit",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1069"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1069"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1069"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1071",
+      "name": "Nanda Nursing Home-Borivli",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1071"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1071"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1071"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1074",
+      "name": "Niramay Mother-Care Centre (Maternity and Surgical)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1074"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1074"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1074"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1078",
+      "name": "Patel Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1078"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1078"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1078"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1080",
+      "name": "Raj Jyoti Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1080"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1080"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1080"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1082",
+      "name": "Renuka Children Clinic and Medicare Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1082"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1082"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1082"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1084",
+      "name": "Rose Petal Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1084"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1084"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1084"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1087",
+      "name": "Sanghvi Maternity and Surgical Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1087"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1087"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1087"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1088",
+      "name": "Seth Ent and Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1088"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1088"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1088"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1089",
+      "name": "Shah Surgical And Maternity Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1089"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1089"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1089"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1090",
+      "name": "Shivani Medical Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1090"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1090"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1090"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1091",
+      "name": "Shree Borivli Gujarati Seva Mandal",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1091"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1091"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1091"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1098",
+      "name": "Vasudhan Cosmetic Plastic Surgery Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1098"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1098"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1098"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1100",
+      "name": "Vinit Eye Clinic Retina And Laser Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1100"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1100"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1100"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1113",
+      "name": "Agrawal Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1113"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1113"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1113"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1118",
+      "name": "Devangi Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1118"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1118"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1118"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1122",
+      "name": "Krishna Eye Care Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1122"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1122"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1122"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1123",
+      "name": "Malad Clinical and Pathological Laboratory",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1123"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1123"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1123"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1128",
+      "name": "Sanjeevani Surgical and General Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1128"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1128"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1128"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1130",
+      "name": "Shraddha Orthopedic and Surgical Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1130"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1130"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1130"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1132",
+      "name": "Suchak Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1132"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1132"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1132"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1150",
+      "name": "Laxmi Clinic - Kandivli - (Mumbai)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1150"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1150"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1150"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1151",
+      "name": "Medha Maternity and Nursing Home - Kandivali (E) Mumbai",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1151"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1151"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1151"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1152",
+      "name": "New Life Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1152"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1152"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1152"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1155",
+      "name": "Omm Sai Nursing Home - Kandivali, Mumbai",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1155"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1155"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1155"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1158",
+      "name": "Saibaba Maternity and Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1158"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1158"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1158"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1159",
+      "name": "Sanchaiti Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1159"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1159"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1159"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1161",
+      "name": "Shreeji Hospital (Kandivli)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1161"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1161"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1161"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1164",
+      "name": "Vikas Diagnostic Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1164"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1164"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1164"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1175",
+      "name": "Ameya Orthopaedic Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1175"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1175"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1175"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1178",
+      "name": "Sohum Eyecare and Oculoplasty Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1178"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1178"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1178"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1234",
+      "name": "Aditi Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1234"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1234"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1234"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1261",
+      "name": "Gokul Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1261"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1261"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1261"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_1277",
+      "name": "Lifeline Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1277"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_1277"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_1277"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_2",
+      "name": "Arihant Heart and Surgical Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_2"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_2"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_2"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_22",
+      "name": "Mauli Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_22"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_22"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_22"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_389",
+      "name": "Shreeji Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_389"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_389"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_389"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_49",
+      "name": "Chhaya Surgical Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_49"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_49"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_49"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_539",
+      "name": "Eye Smile Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_539"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_539"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_539"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_545",
+      "name": "Surya Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_545"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_545"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_545"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_567",
+      "name": "Ear-Nose-Throat And Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_567"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_567"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_567"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_574",
+      "name": "Jay Polyclinic Surgical and Maternity Nursing Home and Iccu",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_574"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_574"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_574"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_580",
+      "name": "Manish Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_580"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_580"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_580"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_583",
+      "name": "Neelam Nursing Home (Lenest) - Malad (W)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_583"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_583"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_583"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_587",
+      "name": "Puranik Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_587"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_587"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_587"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_593",
+      "name": "Saraogi Maternity and General Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_593"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_593"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_593"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_600",
+      "name": "Surana Hospital And Research Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_600"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_600"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_600"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_608",
+      "name": "Dhanshri Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_608"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_608"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_608"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_617",
+      "name": "Pratik Hospital and Maternity Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_617"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_617"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_617"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_623",
+      "name": "Anand Nursing Home - Borivali (E)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_623"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_623"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_623"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_624",
+      "name": "Ankit Fracture, Maternity and Surgical Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_624"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_624"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_624"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_625",
+      "name": "Asian Eye Institute And Laser Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_625"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_625"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_625"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_626",
+      "name": "Crystal Hospitals",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_626"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_626"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_626"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_627",
+      "name": "Dr Parikhs Maternity, Gynaec, and General Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_627"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_627"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_627"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_630",
+      "name": "Mohit Hospital and Heart Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_630"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_630"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_630"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_634",
+      "name": "Navjeevan Global Heart Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_634"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_634"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_634"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_635",
+      "name": "Nirmay Mother Care Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_635"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_635"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_635"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_636",
+      "name": "Parijat Child Health Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_636"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_636"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_636"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_637",
+      "name": "Parmar Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_637"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_637"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_637"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_638",
+      "name": "Purnima Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_638"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_638"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_638"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_639",
+      "name": "Qualitas Diagnostics Center",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_639"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_639"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_639"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_641",
+      "name": "Ratika Hospital and Research Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_641"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_641"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_641"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_642",
+      "name": "Riddhi Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_642"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_642"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_642"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_643",
+      "name": "Robindra Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_643"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_643"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_643"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_644",
+      "name": "Roshni Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_644"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_644"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_644"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_646",
+      "name": "Shivam Eye Care Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_646"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_646"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_646"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_647",
+      "name": "Shree Krishna Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_647"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_647"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_647"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_648",
+      "name": "Shri K V O Jain Manav Seva Kendra Navneet Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_648"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_648"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_648"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_650",
+      "name": "Utkarsh Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_650"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_650"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_650"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_652",
+      "name": "Akshar Eye Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_652"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_652"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_652"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_656",
+      "name": "Bhatia Maternity and Ivf Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_656"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_656"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_656"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_659",
+      "name": "Dr. Vora`S Premature Critical Care and General Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_659"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_659"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_659"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_662",
+      "name": "Grace Maternity and Nursing Home - Kandivli (W)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_662"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_662"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_662"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_667",
+      "name": "Jobanputra Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_667"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_667"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_667"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_676",
+      "name": "Nidhi Nursing Home and Iccu",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_676"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_676"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_676"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_677",
+      "name": "Paarth Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_677"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_677"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_677"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_678",
+      "name": "Panorama Eye Clinic Superspeciality Eye Care",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_678"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_678"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_678"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_683",
+      "name": "Sai Vilayatrai Charitable Polyclinc",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_683"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_683"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_683"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_684",
+      "name": "Saraswati Hospital(Kandivali)",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_684"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_684"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_684"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_685",
+      "name": "Shah Surgical Hospital and Maternity Home P. Ltd.",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_685"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_685"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_685"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_688",
+      "name": "Shree Krishna Hospital - Kandivali",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_688"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_688"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_688"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_690",
+      "name": "Sumangal Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_690"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_690"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_690"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_692",
+      "name": "Vinayak Nursing Home`",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_692"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_692"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_692"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_694",
+      "name": "Abhinav Sushrut Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_694"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_694"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_694"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_695",
+      "name": "Akshit Maternity Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_695"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_695"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_695"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_698",
+      "name": "Ashirwad Maternity and Nursing Home - Dahisar",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_698"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_698"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_698"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_699",
+      "name": "Balaji Polyclinic and Criticare Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_699"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_699"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_699"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_700",
+      "name": "Dr Ajay Shah Pathology",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_700"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_700"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_700"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_701",
+      "name": "Dr Mandar Pandit Clinic",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_701"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_701"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_701"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_702",
+      "name": "Dr Worlikar's Shree Surgical and General Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_702"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_702"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_702"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_703",
+      "name": "Dr. M. L Dhawale Memorial Trust",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_703"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_703"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_703"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_704",
+      "name": "Dr.Nikams Eye Care And Laser Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_704"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_704"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_704"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_705",
+      "name": "Jai Ambe Poly Clinic Nursing Home and Maternity Hosp",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_705"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_705"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_705"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_706",
+      "name": "Kk Maternity And General Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_706"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_706"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_706"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_707",
+      "name": "Life Line Hospital - Dahisar,Mumbai",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_707"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_707"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_707"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_708",
+      "name": "Namitha Polyclinic and Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_708"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_708"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_708"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_709",
+      "name": "Navdurga Fracture And Accident Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_709"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_709"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_709"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_711",
+      "name": "Navneet Hi-Tech",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_711"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_711"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_711"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_712",
+      "name": "Rohit Nursing Home - Dahisar",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_712"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_712"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_712"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_713",
+      "name": "Sanghavi Eye and Diabetes Care Center",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_713"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_713"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_713"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_717",
+      "name": "Total Woman Medical Centre - Dahisar",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_717"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_717"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_717"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_718",
+      "name": "Vdurga Fracture And Accident Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_718"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_718"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_718"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_719",
+      "name": "Vijay Polyclinic and Care Centre",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_719"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_719"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_719"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_720",
+      "name": "Vishwanath Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_720"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_720"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_720"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_728",
+      "name": "M.M.Hospital",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_728"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_728"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_728"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "HOS_921",
+      "name": "Dr. R.J. Ganatra's Nursing Home",
+      "asset_type": "Hospital",
+      "sector": "healthcare",
+      "is_scenario": false,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 8.0,
+      "failed_at_h": 8.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 0.2,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_921"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 8.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 8.0,
+          "link_evidence": "inferred"
+        }
+      ],
+      "chain_evidence": "inferred",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "HOS_921"
+          ],
+          "edge_ids": [
+            "E_SUB_1_HOS_921"
+          ],
+          "weakest_evidence": "inferred"
+        }
+      ]
+    },
+    {
+      "asset_id": "SCN_FIRE_1",
+      "name": "Scenario fire station (illustrative)",
+      "asset_type": "Fire Station",
+      "sector": "public_safety",
+      "is_scenario": true,
+      "tier": 1,
+      "initial_failure": false,
+      "initial_failure_at_h": null,
+      "degraded_at_h": 4.0,
+      "failed_at_h": 12.0,
+      "survives_horizon": false,
+      "availability_by_step": {
+        "0": 1.0,
+        "2": 1.0,
+        "4": 0.6,
+        "8": 0.6,
+        "12": 0.2
+      },
+      "causes": [
+        {
+          "dependency_type": "communications",
+          "impact_rule": "supply_loss_degrades_service",
+          "suppliers": [
+            "SCN_TEL_1"
+          ],
+          "edge_ids": [
+            "S_TEL_FIRE"
+          ],
+          "supply_lost_at_h": 4.0,
+          "delay_h": 0.0,
+          "delay_basis": "rule",
+          "availability_after": 0.6,
+          "takes_effect_at_h": 4.0,
+          "link_evidence": "scenario"
+        },
+        {
+          "dependency_type": "power_supply",
+          "impact_rule": "power_loss_after_backup",
+          "suppliers": [
+            "SUB_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_FIRE"
+          ],
+          "supply_lost_at_h": 0.0,
+          "delay_h": 12.0,
+          "delay_basis": "assumed by asset type",
+          "availability_after": 0.2,
+          "takes_effect_at_h": 12.0,
+          "link_evidence": "scenario"
+        }
+      ],
+      "chain_evidence": "scenario",
+      "causal_paths": [
+        {
+          "path": [
+            "SUB_1",
+            "SCN_FIRE_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_FIRE"
+          ],
+          "weakest_evidence": "scenario"
+        },
+        {
+          "path": [
+            "SUB_1",
+            "SCN_TEL_1",
+            "SCN_FIRE_1"
+          ],
+          "edge_ids": [
+            "S_SUB_1_TEL",
+            "S_TEL_FIRE"
+          ],
+          "weakest_evidence": "scenario"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "assets_affected": 119,
+    "assets_failed_within_horizon": 119,
+    "assets_degraded_only": 0,
+    "first_cascade_failure_h": 4.0,
+    "uses_inferred_links": true,
+    "uses_scenario_links": true,
+    "horizon_h": 12.0
+  },
+  "evidence_legend": {
+    "verified": "confirmed link",
+    "inferred": "proximity-based, NOT a confirmed connection",
+    "scenario": "scenario-defined, illustrative"
+  },
+  "service_survival": {
+    "model": {
+      "service_availability": "A_s(t) = sum(criticality_i * A_i(t)) / sum(criticality_i) over modelled assets of the sector",
+      "survival_time": "T_s = min{t : A_s(t) < theta_s}; exact event time, not a grid value",
+      "usci": "USCI(t) = sum(w_s * A_s(t)); weights sum to 1",
+      "scope": "assets that appear in at least one dependency edge",
+      "provenance": "assumed"
+    },
+    "services": {
+      "energy": {
+        "n_assets_modelled": 4,
+        "n_assets_affected": 1,
+        "threshold": 0.7,
+        "threshold_basis": "assumed",
+        "availability_curve": [
+          {
+            "hour": 0.0,
+            "availability": 0.75
+          },
+          {
+            "hour": 2.0,
+            "availability": 0.75
+          },
+          {
+            "hour": 4.0,
+            "availability": 0.75
+          },
+          {
+            "hour": 8.0,
+            "availability": 0.75
+          },
+          {
+            "hour": 12.0,
+            "availability": 0.75
+          }
+        ],
+        "availability_by_step": {
+          "0": 0.75,
+          "2": 0.75,
+          "4": 0.75,
+          "8": 0.75,
+          "12": 0.75
+        },
+        "minimum_availability": 0.75,
+        "survival_time_h": null,
+        "survival_status": "threshold not crossed within horizon",
+        "is_scenario_only": false
+      },
+      "healthcare": {
+        "n_assets_modelled": 265,
+        "n_assets_affected": 115,
+        "threshold": 0.7,
+        "threshold_basis": "assumed",
+        "availability_curve": [
+          {
+            "hour": 0.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 2.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 4.0,
+            "availability": 0.998491
+          },
+          {
+            "hour": 8.0,
+            "availability": 0.65283
+          },
+          {
+            "hour": 12.0,
+            "availability": 0.65283
+          }
+        ],
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.998491,
+          "8": 0.65283,
+          "12": 0.65283
+        },
+        "minimum_availability": 0.65283,
+        "survival_time_h": 8.0,
+        "survival_status": "crossed",
+        "is_scenario_only": false
+      },
+      "public_safety": {
+        "n_assets_modelled": 1,
+        "n_assets_affected": 1,
+        "threshold": 0.7,
+        "threshold_basis": "assumed",
+        "availability_curve": [
+          {
+            "hour": 0.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 2.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 4.0,
+            "availability": 0.6
+          },
+          {
+            "hour": 8.0,
+            "availability": 0.6
+          },
+          {
+            "hour": 12.0,
+            "availability": 0.2
+          }
+        ],
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.6,
+          "8": 0.6,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 4.0,
+        "survival_status": "crossed",
+        "is_scenario_only": true
+      },
+      "telecom": {
+        "n_assets_modelled": 1,
+        "n_assets_affected": 1,
+        "threshold": 0.7,
+        "threshold_basis": "assumed",
+        "availability_curve": [
+          {
+            "hour": 0.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 2.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 4.0,
+            "availability": 0.2
+          },
+          {
+            "hour": 8.0,
+            "availability": 0.2
+          },
+          {
+            "hour": 12.0,
+            "availability": 0.2
+          }
+        ],
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.2,
+          "8": 0.2,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 4.0,
+        "survival_status": "crossed",
+        "is_scenario_only": true
+      },
+      "water": {
+        "n_assets_modelled": 1,
+        "n_assets_affected": 1,
+        "threshold": 0.7,
+        "threshold_basis": "assumed",
+        "availability_curve": [
+          {
+            "hour": 0.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 2.0,
+            "availability": 1.0
+          },
+          {
+            "hour": 4.0,
+            "availability": 0.2
+          },
+          {
+            "hour": 8.0,
+            "availability": 0.2
+          },
+          {
+            "hour": 12.0,
+            "availability": 0.2
+          }
+        ],
+        "availability_by_step": {
+          "0": 1.0,
+          "2": 1.0,
+          "4": 0.2,
+          "8": 0.2,
+          "12": 0.2
+        },
+        "minimum_availability": 0.2,
+        "survival_time_h": 4.0,
+        "survival_status": "crossed",
+        "is_scenario_only": true
+      }
+    },
+    "usci": {
+      "weights": {
+        "energy": 0.2,
+        "healthcare": 0.2,
+        "public_safety": 0.2,
+        "telecom": 0.2,
+        "water": 0.2
+      },
+      "weights_basis": "assumed: equal weights across the modelled sectors",
+      "curve": [
+        {
+          "hour": 0.0,
+          "usci": 0.95,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 2.0,
+          "usci": 0.95,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 1.0,
+            "public_safety": 1.0,
+            "telecom": 1.0,
+            "water": 1.0
+          }
+        },
+        {
+          "hour": 4.0,
+          "usci": 0.549698,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.998491,
+            "public_safety": 0.6,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        },
+        {
+          "hour": 8.0,
+          "usci": 0.480566,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.65283,
+            "public_safety": 0.6,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        },
+        {
+          "hour": 12.0,
+          "usci": 0.400566,
+          "per_service": {
+            "energy": 0.75,
+            "healthcare": 0.65283,
+            "public_safety": 0.2,
+            "telecom": 0.2,
+            "water": 0.2
+          }
+        }
+      ],
+      "by_step": {
+        "0": 0.95,
+        "2": 0.95,
+        "4": 0.549698,
+        "8": 0.480566,
+        "12": 0.400566
+      },
+      "minimum": 0.400566,
+      "note": "Aggregate only; read it together with the per-service values."
+    },
+    "warnings": [
+      "Service 'public_safety' is defined only by illustrative scenario assets, not real data.",
+      "Service 'telecom' is defined only by illustrative scenario assets, not real data.",
+      "Service 'water' is defined only by illustrative scenario assets, not real data.",
+      "Assets with no dependency edges are not part of any service curve; their status is unknown."
+    ]
+  },
+  "sensitivity": {
+    "varies": "backup durations only (x0.5 / x1 / x1.5)",
+    "note": "A what-if on one assumption; not a statistical confidence interval.",
+    "cases": {
+      "low": {
+        "backup_factor": 0.5,
+        "usci_minimum": 0.400566,
+        "survival_time_h": {
+          "energy": null,
+          "healthcare": 4.0,
+          "public_safety": 2.0,
+          "telecom": 2.0,
+          "water": 2.0
+        }
+      },
+      "base": {
+        "backup_factor": 1.0,
+        "usci_minimum": 0.400566,
+        "survival_time_h": {
+          "energy": null,
+          "healthcare": 8.0,
+          "public_safety": 4.0,
+          "telecom": 4.0,
+          "water": 4.0
+        }
+      },
+      "high": {
+        "backup_factor": 1.5,
+        "usci_minimum": 0.480566,
+        "survival_time_h": {
+          "energy": null,
+          "healthcare": 12.0,
+          "public_safety": 6.0,
+          "telecom": 6.0,
+          "water": 6.0
+        }
+      }
+    }
+  },
+  "run_id": "run_3309c73ae425"
+}

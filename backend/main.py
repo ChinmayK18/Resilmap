@@ -29,6 +29,7 @@ from starlette.middleware.sessions import SessionMiddleware  # noqa: E402
 import os                                                  # noqa: E402
 import secrets                                              # noqa: E402
 
+<<<<<<< HEAD
 from api import general, hazards, risk, ml, simulation, cascade  # noqa: E402
 from auth.router import router as auth_router               # noqa: E402
 
@@ -43,6 +44,9 @@ ALLOWED_ORIGINS = list(dict.fromkeys([
     FRONTEND_URL,
     *(["http://localhost:5173", "http://127.0.0.1:5173"] if APP_ENV != "production" else []),
 ]))
+=======
+from api import general, hazards, risk, ml, simulation, cascade, explain, simulation_runs, interventions, briefings  # noqa: E402
+>>>>>>> 40be1aee5028db01ac3ef34fff234b54481c4838
 
 app = FastAPI(
     title="Resilience Map API",
@@ -74,4 +78,11 @@ app.include_router(risk.router)
 app.include_router(ml.router)
 app.include_router(simulation.router)
 app.include_router(cascade.router)
+<<<<<<< HEAD
 app.include_router(auth_router)
+=======
+app.include_router(explain.router)
+app.include_router(simulation_runs.router)
+app.include_router(interventions.router)
+app.include_router(briefings.router)
+>>>>>>> 40be1aee5028db01ac3ef34fff234b54481c4838
