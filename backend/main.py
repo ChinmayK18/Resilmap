@@ -23,7 +23,7 @@ for path in (BACKEND_DIR, PROJECT_ROOT):
 from fastapi import FastAPI                               # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware        # noqa: E402
 
-from api import general, hazards, risk, ml, simulation, cascade  # noqa: E402
+from api import general, hazards, risk, ml, simulation, cascade, explain, simulation_runs, interventions, briefings  # noqa: E402
 
 app = FastAPI(
     title="Resilience Map API",
@@ -45,3 +45,7 @@ app.include_router(risk.router)
 app.include_router(ml.router)
 app.include_router(simulation.router)
 app.include_router(cascade.router)
+app.include_router(explain.router)
+app.include_router(simulation_runs.router)
+app.include_router(interventions.router)
+app.include_router(briefings.router)
